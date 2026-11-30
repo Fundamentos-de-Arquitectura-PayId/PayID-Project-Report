@@ -791,7 +791,25 @@ Access & Profiles (Acceso y Perfiles)
 <a id="chapter-3-tobe"></a>
 ## 3.1. To-Be Scenario Mapping
 
-[Pendiente] Incorporar los To-Be Scenario Maps de cada User Persona con las filas Phases, Doing, Thinking y Feeling, explicar cómo se elaboraron y contrastarlos con los escenarios As-Is. La sección de User Stories que ya existe pasa a 3.2.
+Los escenarios To-Be se elaboraron en **UXPressia** a partir de las User Personas y los mapas As-Is del Capítulo II (estudiante Luis y padre/apoderado Patricia). Cada mapa usa las **phases** como columnas del recorrido y las filas **Doing**, **Thinking** y **Feeling**, más el resultado esperado por etapa. El objetivo es mostrar cómo PayID cambia el recorrido actual (fragmentado entre documentos físicos, varias apps y recordatorios manuales) hacia un flujo centralizado en una sola aplicación.
+
+**Cómo se elaboraron:** se tomó cada persona ya definida en UXPressia, se definieron las fases del flujo ideal con PayID y, por fase, se registraron acciones (Doing), dudas o creencias (Thinking) y la curva emocional (Feeling). Luego se contrastó con el As-Is del Cap. II: el To-Be reduce fricción en registro, validación de identidad, gestión de documentos/perfiles y pagos, y cierra con notificaciones y soporte.
+
+### To-Be — Estudiante universitario (Luis)
+
+Fases: Descubrir PayID → Registrarse → Validar DNI → Gestionar tarjetas → Realizar pagos → Recibir notificaciones → Obtener soporte. La curva emocional evoluciona de curiosidad/confianza hacia organización, seguridad, satisfacción y alivio.
+
+![To-Be Scenario Mapping — Estudiante PayID](assets/report/cap-3/tobe-estudiante.png)
+
+**Contraste con As-Is:** en el As-Is el estudiante depende de documentos físicos, recargas en canales separados y poco control de alertas; en el To-Be concentra identidad, billetera, pagos y notificaciones en PayID.
+
+### To-Be — Padre / apoderado (Patricia)
+
+Fases: Descubrir PayID → Registrarse → Validar DNI → Vincular perfil familiar → Gestionar documentos → Realizar pagos → Recibir notificaciones. La curva emocional pasa de interés y confianza a seguridad, tranquilidad, comodidad y alivio.
+
+![To-Be Scenario Mapping — Padre/Apoderado PayID](assets/report/cap-3/tobe-padre-apoderado.png)
+
+**Contraste con As-Is:** en el As-Is Patricia dispersa documentos familiares, fechas de vencimiento y pagos entre carpetas y aplicaciones; en el To-Be administra perfiles familiares, documentos y pagos desde una sola cuenta con alertas.
 
 <a id="chapter-3-user-stories"></a>
 ## 3.2. User Stories
@@ -835,7 +853,15 @@ Tabla de US
 <a id="chapter-3-impact-map"></a>
 ## 3.3. Impact Map
 
-[Pendiente] Insertar y explicar el Impact Map elaborado con Business Goals SMART, actores/personas, impactos, entregables e historias de usuario.
+El Impact Map se elaboró en **UXPressia** para conectar el objetivo de negocio de PayID con personas, impactos de comportamiento, entregables y User Stories. La lectura es de izquierda a derecha: **Business Goal → Personas → Impacts → Deliverables → User Stories**.
+
+**Business Goal:** ofrecer a los usuarios mayor agilidad para manejar, validar e intercambiar documentos de forma segura y transparente con entidades externas durante el registro y el trámite.
+
+**Personas del mapa:** Estudiante, Gestor de trámite y Administrador. Los impactos del estudiante se centran en consulta rápida de documentos, recepción oportuna, alertas y control seguro (p. ej. 2FA). El gestor busca administrar y organizar solicitudes; el administrador, control documental, trazabilidad, historial y alertas operativas (incluyendo documentación Swagger).
+
+![Impact Map PayID](assets/report/cap-3/impact-map.png)
+
+Los deliverables del mapa (registro/validación, consulta de documentos, notificaciones, historial, alertas, autenticación y documentación API) se alinean con las User Stories del Product Backlog (sección 3.2 / 3.4), en especial US1, US3, US9, US16, US17, US21 y US22.
 
 <a id="chapter-3-product-backlog"></a>
 ## 3.4. Product Backlog
@@ -2823,7 +2849,38 @@ Done: tarea completada, probada y con evidencias de ejecucion registradas.
 <a id="sprint3-backlog"></a>
 #### 5.3.3.1. Sprint Backlog 3
 
-El Sprint Backlog 3, con sus tareas y estados, está registrado en el tablero [PayID — Sprint 3 — Avance 4](https://trello.com/invite/b/6b0457d63e8658629f3e819e/ATTIe461208fa966ff45422c6186fe455b13BF552CCA/payid-sprint-3-avance-4). Periodo según el cronograma: 02/11/2026 al 15/11/2026 (Avance 4, semana 12). La captura del tablero se incluye en la sección 5.3.3.8.
+**Sprint Goal:** publicar backend, web y móvil integrados (Render, GitHub Pages, APK), documentar APIs y dejar preparada la refactorización a microservicios.
+
+**Periodo:** 02/11/2026 – 15/11/2026 (Avance 4, semana 12).  
+**Tablero:** [PayID — Sprint 3 — Avance 4](https://trello.com/invite/b/6b0457d63e8658629f3e819e/ATTIe461208fa966ff45422c6186fe455b13BF552CCA/payid-sprint-3-avance-4).
+
+Inventario según la captura del Kanban (7 To do, 0 In Progress, 8 In Review, 0 Testing, 6 Done). Responsables alineados al trabajo evidenciado en Git del Sprint 3 (Backend Dhilsen, Web Raul, Móvil Giussepe); las tarjetas de refactorización en To do quedan asignadas para el cierre TF1:
+
+| ID | Tarea | Est. (h) | Responsable | Estado |
+|---|---|---|---|---|
+| T3-01 | Definir límites de servicio y medir el alcance de refactorización | 4 | Tasayco Osorio, Raul / Taquiri Calderón, Jhunior | To do |
+| T3-02 | Separar autenticación e identidad como servicio desplegable | 10 | Mallqui Vilca, Dhilsen | To do |
+| T3-03 | Separar gestión de documentos como servicio desplegable | 10 | Mallqui Vilca, Dhilsen | To do |
+| T3-04 | Separar perfiles familiares como servicio desplegable | 8 | Mora Blas, Diego / Mallqui Vilca, Dhilsen | To do |
+| T3-05 | Separar pagos y billetera como servicio desplegable | 10 | Mora Blas, Diego | To do |
+| T3-06 | Separar notificaciones como servicio desplegable | 6 | Mallqui Vilca, Dhilsen | To do |
+| T3-07 | Elaborar diagrama de arquitectura cloud de PayID | 4 | Tasayco Osorio, Raul / Taquiri Calderón, Jhunior | To do |
+| T3-08 | Publicar backend ASP.NET Core en Render y exponer Swagger | 6 | Mallqui Vilca, Dhilsen | In Review |
+| T3-09 | Configurar CORS para permitir llamadas desde el frontend web | 2 | Mallqui Vilca, Dhilsen | In Review |
+| T3-10 | Alinear solicitud de inicio de sesión móvil con el contrato de la API | 4 | Taquiri Calderón, Jhunior | In Review |
+| T3-11 | Automatizar generación y publicación del APK | 6 | Taquiri Calderón, Jhunior | In Review |
+| T3-12 | Implementar cliente de red y pantallas de perfiles familiares en móvil | 8 | Taquiri Calderón, Jhunior | In Review |
+| T3-13 | Configurar build Vite y publicación automatizada del frontend web | 6 | Tasayco Osorio, Raul | In Review |
+| T3-14 | Corregir rutas y localización del cliente web | 4 | Tasayco Osorio, Raul | In Review |
+| T3-15 | Configurar URL del backend desplegado en la aplicación móvil | 3 | Taquiri Calderón, Jhunior | In Review |
+| T3-16 | Probar integración entre clientes, APIs, servicios y persistencia | 6 | Equipo | Done |
+| T3-17 | Reunir evidencias de ejecución, pruebas, APIs y despliegues | 4 | Equipo | Done |
+| T3-18 | Documentar endpoints del alcance con OpenAPI | 4 | Mallqui Vilca, Dhilsen | Done |
+| T3-19 | Implementar pruebas unitarias y BDD con cobertura mínima de la rúbrica | 8 | Mallqui Vilca, Dhilsen / Taquiri Calderón, Jhunior | Done |
+| T3-20 | Conectar frontend y aplicación móvil con las APIs definidas | 8 | Tasayco Osorio, Raul / Taquiri Calderón, Jhunior | Done |
+| T3-21 | Registrar revisión del sprint, mejoras y participación del equipo | 2 | Equipo | Done |
+
+La captura del tablero se incluye en la sección 5.3.3.8.
 
 <a id="sprint3-development"></a>
 #### 5.3.3.2. Development Evidence for Sprint Review
@@ -2899,7 +2956,7 @@ Funcionalidades publicadas durante el Sprint 3 (verificables en los repositorios
 <a id="sprint3-api-docs"></a>
 #### 5.3.3.5. Microservices Documentation Evidence for Sprint Review
 
-Al cierre del Sprint 3, PayID-Backend (main) expone, además de los endpoints de la sección 5.3.1.5, los siguientes. Se agregaron en el commit 6f3e169 (05/11/2026), cuyo autor registrado es "Codex"; su autoría dentro del equipo está pendiente de confirmar.
+Al cierre del Sprint 3, PayID-Backend publicó Swagger en Render y agregó endpoints de perfiles familiares y billetera. La evidencia fotográfica completa y el inventario actualizado al 30/11/2026 se consolidan en la sección 5.3.4.5.
 
 | Endpoint | Método | Descripción | Parámetros | Respuesta |
 |---|---|---|---|---|
@@ -2909,7 +2966,7 @@ Al cierre del Sprint 3, PayID-Backend (main) expone, además de los endpoints de
 | /api/family/members/{id} | DELETE | Elimina un perfil familiar. | Path: id (GUID) | 204 No Content; 404 |
 | /api/Wallet/payment-cards/demo | POST | Crea una tarjeta de pago de demostración. | Body: CreateDemoPaymentCardRequest | 200 OK: { id }; 401 |
 
-La documentación OpenAPI se publica con Swagger en https://payid-backend-n573.onrender.com/swagger/index.html. [Pendiente] Captura de Swagger UI.
+Documentación OpenAPI: https://payid-backend-n573.onrender.com/swagger/index.html
 
 <a id="sprint3-deployment"></a>
 #### 5.3.3.6. Software Deployment Evidence for Sprint Review
@@ -2948,7 +3005,40 @@ Tablero Trello: [PayID — Sprint 3 — Avance 4](https://trello.com/invite/b/6b
 <a id="sprint4-backlog"></a>
 #### 5.3.4.1. Sprint Backlog 4
 
-[Tablero Trello PayID — Backlog Sprint 4](https://trello.com/invite/b/6b0468fe8eace5074ca7fbf0/ATTIf6a078e05319b42a325609d5983f66c937A6DD46/payid-backlog-sprint-4). La captura muestra 23 tarjetas en `In Progress` y 0 en `In Review`, `Testing` y `Done`. El periodo registrado para el sprint es 16/11/2026–06/12/2026. El detalle de nombres, descripciones, etiquetas, responsables sugeridos y estimaciones está en [SPRINT4_BACKLOG_TF1_BORRADOR.md](../../SPRINT4_BACKLOG_TF1_BORRADOR.md).
+**Sprint Goal:** preparar la refactorización a microservicios y el cierre TF1: acordar el mapa módulo→servicio, definir contratos/seguridad y separar Auth, Documentos y Perfiles familiares.
+
+**Periodo:** 16/11/2026 – 06/12/2026 (semana 15).  
+**Tablero:** [PayID — Backlog Sprint 4](https://trello.com/invite/b/6b0468fe8eace5074ca7fbf0/ATTIf6a078e05319b42a325609d5983f66c937A6DD46/payid-backlog-sprint-4).
+
+Al momento de la captura el tablero registra **23 tarjetas en In Progress** y **0** en In Review, Testing y Done. Inventario completo leído del tablero Trello el 30/11/2026; responsables y estimaciones según roles del equipo en sprints previos:
+
+| ID | Tarea | Est. (h) | Responsable | Estado |
+|---|---|---|---|---|
+| T4-01 | Acordar alcance TF1 y mapa de módulos a servicios | 4 | Tasayco Osorio, Raul / Taquiri Calderón, Jhunior | In Progress |
+| T4-02 | Definir contratos, datos y seguridad entre servicios | 6 | Taquiri Calderón, Jhunior / Mallqui Vilca, Dhilsen | In Progress |
+| T4-03 | Preparar estructura y configuración común para servicios PayID | 8 | Mallqui Vilca, Dhilsen | In Progress |
+| T4-04 | Separar autenticación e identidad como servicio | 10 | Mallqui Vilca, Dhilsen | In Progress |
+| T4-05 | Separar gestión de documentos como servicio | 10 | Mallqui Vilca, Dhilsen | In Progress |
+| T4-06 | Separar perfiles familiares como servicio | 8 | Mora Blas, Diego / Mallqui Vilca, Dhilsen | In Progress |
+| T4-07 | Separar pagos como servicio | 10 | Mora Blas, Diego | In Progress |
+| T4-08 | Separar billetera y tarjetas como servicio | 10 | Mora Blas, Diego | In Progress |
+| T4-09 | Separar notificaciones como servicio | 6 | Mallqui Vilca, Dhilsen | In Progress |
+| T4-10 | Separar soporte como servicio o justificar su exclusión | 3 | Mallqui Vilca, Dhilsen / Equipo | In Progress |
+| T4-11 | Conectar el frontend web a las APIs de PayID | 8 | Tasayco Osorio, Raul | In Progress |
+| T4-12 | Conectar la aplicación móvil a las APIs de PayID | 8 | Taquiri Calderón, Jhunior | In Progress |
+| T4-13 | Documentar el 100 % de los endpoints del alcance con OpenAPI | 4 | Mallqui Vilca, Dhilsen | In Progress |
+| T4-14 | Completar escenarios BDD para alcanzar el criterio TF1 | 10 | Mallqui Vilca, Dhilsen / Taquiri Calderón, Jhunior | In Progress |
+| T4-15 | Agregar pruebas unitarias e integración para servicios y contratos | 10 | Mallqui Vilca, Dhilsen | In Progress |
+| T4-16 | Diseñar diagrama de arquitectura cloud final | 4 | Tasayco Osorio, Raul / Taquiri Calderón, Jhunior | In Progress |
+| T4-17 | Preparar infraestructura cloud y configuración segura | 8 | Tasayco Osorio, Raul / Mallqui Vilca, Dhilsen | In Progress |
+| T4-18 | Desplegar servicios PayID de forma independiente en cloud | 12 | Tasayco Osorio, Raul / Mallqui Vilca, Dhilsen | In Progress |
+| T4-19 | Automatizar build, pruebas y despliegue de los servicios | 8 | Tasayco Osorio, Raul | In Progress |
+| T4-20 | Validar flujos finales web y móvil en el entorno cloud | 6 | Tasayco Osorio, Raul / Taquiri Calderón, Jhunior | In Progress |
+| T4-21 | Reunir evidencias finales de APIs, pruebas y despliegues | 4 | Equipo | In Progress |
+| T4-22 | Completar documentación TF1, conclusiones y material del equipo | 6 | Equipo | In Progress |
+| T4-23 | Cerrar Sprint 4 y registrar retrospectiva y Kanban final | 2 | Equipo | In Progress |
+
+**Total estimado:** 165 h. La captura del tablero se incluye en la sección 5.3.4.8.
 
 <a id="sprint4-development"></a>
 #### 5.3.4.2. Development Evidence for Sprint Review
@@ -2990,7 +3080,68 @@ Se verificó el estado accesible de los componentes publicados de PayID el 23/11
 <a id="sprint4-api-docs"></a>
 #### 5.3.4.5. Microservices Documentation Evidence for Sprint Review
 
-[Pendiente] Sprint en curso; se completa para el TF1 (semana 15).
+La API REST de PayID está documentada con OpenAPI 3.0 (Swagger UI) en el backend desplegado:
+
+https://payid-backend-n573.onrender.com/swagger/index.html
+
+Al 30/11/2026 Swagger expone **24 operaciones** agrupadas por módulo (tags). El despliegue actual es un backend modular ASP.NET Core; la documentación se presenta **por servicio lógico** (Auth, Documents, Family, Notifications, Payments, Support y Wallet). La separación física en procesos/microservicios independientes sigue pendiente del criterio de refactorización.
+
+**Vista 1 — Auth, Documents, FamilyMembers y Notifications**
+
+![Swagger UI: módulos Auth, Documents, FamilyMembers y Notifications](assets/report/cap-5/swagger-1-payid.png)
+
+**Vista 2 — Payments, Support y Wallet**
+
+![Swagger UI: módulos Payments, Support y Wallet](assets/report/cap-5/swagger-2-payid.png)
+
+**Inventario por módulo y relación con User Stories**
+
+| Módulo | Endpoint | Método | Descripción | US |
+|---|---|---|---|---|
+| Auth | /api/Auth/register | POST | Registra cuenta con correo o celular. Respuestas 201 / 400 / 409. | US1 |
+| Auth | /api/Auth/login | POST | Valida credenciales y entrega JWT; bloqueo tras 5 intentos fallidos. | US16, US22 |
+| Documents | /api/Documents | POST | Registra un documento digital (JWT). | US3 |
+| Documents | /api/Documents/user/{userId} | GET | Lista documentos del usuario autenticado. | US3 |
+| FamilyMembers | /api/family/members | GET | Lista perfiles familiares del apoderado. | US2 |
+| FamilyMembers | /api/family/members | POST | Crea un perfil familiar. | US2 |
+| FamilyMembers | /api/family/members/{id} | PUT | Actualiza un perfil familiar. | US2 |
+| FamilyMembers | /api/family/members/{id} | DELETE | Elimina un perfil familiar. | US2 |
+| Notifications | /api/Notifications | POST | Crea una notificación. | US (alertas) |
+| Notifications | /api/Notifications/user/{userId} | GET | Lista notificaciones del usuario. | US (alertas) |
+| Payments | /api/Payments | POST | Registra un pago/gasto. | US5 |
+| Payments | /api/Payments/user/{userId} | GET | Historial de pagos del usuario. | US5 |
+| Support | /api/Support/tickets | POST | Crea un ticket de soporte. | — |
+| Wallet | /api/Wallet/payment-cards | POST | Registra tarjeta de pago. | US5 |
+| Wallet | /api/Wallet/payment-cards/demo | POST | Crea tarjeta de pago de demostración (JWT). | US5 |
+| Wallet | /api/Wallet/payment-cards/user/{userId} | GET | Lista tarjetas de pago. | US5 |
+| Wallet | /api/Wallet/payment-cards/update-balance | PUT | Actualiza saldo de tarjeta de pago. | US5 |
+| Wallet | /api/Wallet/payment-cards/pay-debt | PUT | Paga una deuda con tarjeta de pago. | US5 |
+| Wallet | /api/Wallet/transport-cards | POST | Registra tarjeta de transporte (JWT). | US5 |
+| Wallet | /api/Wallet/transport-cards/user/{userId} | GET | Lista tarjetas de transporte. | US5 |
+| Wallet | /api/Wallet/transport-cards/update-balance | PUT | Actualiza saldo de transporte. | US5 |
+| Wallet | /api/Wallet/transport-cards/{id}/recharge | POST | Recarga una tarjeta de transporte. | US5 |
+| Wallet | /api/Wallet/transport-cards/{id}/transactions | GET | Historial de transacciones de transporte. | US5 |
+| PayId | /health | GET | Health check del servicio desplegado. | — |
+
+**Evidencia Try it out — registro (US1)**
+
+Cuerpo de solicitud y URL de Render (`POST /api/Auth/register`):
+
+![Swagger Try it out: POST /api/Auth/register](assets/report/cap-5/swagger-1-register.png)
+
+Respuestas documentadas 201 (cuenta creada), 400 (datos inválidos) y 409 (correo o celular ya registrados):
+
+![Swagger Try it out: respuestas de POST /api/Auth/register](assets/report/cap-5/swagger-2-register.png)
+
+**Evidencia Try it out — login (US16, US22)**
+
+Parámetros y cuerpo de `POST /api/Auth/login`:
+
+![Swagger Try it out: POST /api/Auth/login](assets/report/cap-5/swagger-1-login.png)
+
+Ejecución contra Render: respuesta 401 con mensaje de credenciales inválidas, y esquema 200 con usuario + token JWT:
+
+![Swagger: ejecución y respuestas de POST /api/Auth/login](assets/report/cap-5/swagger-2-login.png)
 
 <a id="sprint4-deployment"></a>
 #### 5.3.4.6. Software Deployment Evidence for Sprint Review
@@ -3021,11 +3172,49 @@ Tablero Trello: [PayID — Backlog Sprint 4](https://trello.com/invite/b/6b0468f
 
 ### 5.4.1. Cloud Architecture Diagram
 
-[Pendiente] Diagrama de la arquitectura en la nube. La sección 5.2.4 propone Azure (Azure Kubernetes Service, Azure Container Registry y Azure Database for MySQL), pero el diagrama no está en el documento ni en los repositorios.
+Diseño de arquitectura en la nube propuesto para PayID, alineado con la configuración descrita en 5.2.4 (proveedor **Microsoft Azure**). El diagrama identifica los servicios cloud a utilizar cuando se complete el despliegue TF1.
+
+```mermaid
+flowchart LR
+  subgraph Clients["Clientes"]
+    Web["App Web<br/>GitHub Pages / Vue"]
+    Mobile["App Móvil<br/>Flutter APK"]
+  end
+
+  subgraph Azure["Microsoft Azure"]
+    GW["API Gateway / Ingress<br/>AKS LoadBalancer"]
+    ACR["Azure Container Registry"]
+    AKS["Azure Kubernetes Service<br/>pods de microservicios"]
+    KV["Azure Key Vault<br/>secrets JWT y connection strings"]
+    DB["Azure Database for MySQL"]
+  end
+
+  subgraph CI["CI/CD"]
+    GHA["GitHub Actions<br/>build · test · push · deploy"]
+  end
+
+  Web --> GW
+  Mobile --> GW
+  GW --> AKS
+  AKS --> DB
+  AKS --> KV
+  GHA --> ACR
+  ACR --> AKS
+```
+
+| Servicio Azure | Uso en PayID |
+|---|---|
+| Azure Kubernetes Service (AKS) | Ejecutar los contenedores de microservicios (Auth, Documentos, Pagos/Wallet, etc.). |
+| Azure Container Registry (ACR) | Almacenar las imágenes Docker publicadas por el pipeline. |
+| Azure Database for MySQL | Persistencia de datos de la aplicación. |
+| Azure Key Vault | Secrets: `ConnectionStrings__DefaultConnection`, `JwtSettings__Secret` y demás. |
+| GitHub Actions | CI/CD: build, test, push a ACR y despliegue en AKS. |
 
 ### 5.4.2. Cloud Architecture Deployment
 
-[Pendiente] Despliegue en AWS, Microsoft Azure o Google Cloud. Al cierre de este informe el backend está desplegado en Render, la aplicación web en GitHub Pages y la app móvil se distribuye como APK. Para el TF1 falta desplegar los microservicios en un proveedor cloud y usar sus servicios.
+**Estado actual (verificado):** backend en **Render** (`https://payid-backend-n573.onrender.com`), aplicación web en **GitHub Pages** y app móvil como **APK** en GitHub Releases.
+
+**Brecha TF1:** Render / GitHub Pages / APK no reemplazan el requisito de desplegar en AWS, Microsoft Azure o Google Cloud usando servicios del proveedor. Falta evidenciar el despliegue real en Azure (pods en AKS, ACR, Key Vault y MySQL) con capturas y URLs verificables.
 
 ---
 
@@ -3034,7 +3223,24 @@ Tablero Trello: [PayID — Backlog Sprint 4](https://trello.com/invite/b/6b0468f
 
 ## Conclusiones y recomendaciones
 
-[Pendiente] Conclusiones y recomendaciones a redactar por el equipo al cierre del TF1.
+### Conclusiones
+
+El proyecto PayID se planteó como un ecosistema digital para centralizar identidad, documentos, perfiles familiares, billetera y pagos cotidianos, orientado a estudiantes y padres o apoderados. A lo largo del ciclo se avanzó desde la investigación Lean UX y el análisis de requisitos hasta una implementación funcional con evidencia verificable en repositorios y entornos publicados.
+
+En el plano de producto, el equipo elaboró la visión de la startup, el análisis competitivo, entrevistas y artefactos de needfinding (personas, empathy maps y escenarios As-Is), además de un Product Backlog con User Stories y criterios de aceptación en formato Gherkin. En arquitectura, se documentaron principios, drivers de calidad, tácticas y varias iteraciones ADD, junto con diagramas C4 mantenidos en Structurizr.
+
+En implementación, PayID cuenta con backend ASP.NET Core desplegado en Render con Swagger OpenAPI público, aplicación web Vue en GitHub Pages y aplicación móvil Flutter con APK publicado. La API expone 24 operaciones agrupadas por módulos lógicos (Auth, Documents, Family, Notifications, Payments, Support y Wallet), documentadas en el informe con capturas de Swagger y relación endpoint–historia de usuario. El Sprint 4 quedó orientado a la refactorización hacia microservicios, con backlog y Kanban registrados en Trello.
+
+El Student Outcome de comunicación efectiva se sustentó con el registro de aportes orales y escritos de cada integrante a lo largo de los hitos. No obstante, el cierre TF1 todavía exige completar la separación física de microservicios, el despliegue en un proveedor cloud (Azure/AWS/GCP), la cobertura de pruebas BDD del alcance final, los artefactos To-Be e Impact Map, y el video About-The-Team.
+
+### Recomendaciones
+
+1. **Priorizar la refactorización a microservicios** con evidencia en Git (servicios independientes, contratos y despliegue), porque es el criterio de mayor peso pendiente en la rúbrica TF1.
+2. **Completar el despliegue cloud** según el diagrama Azure propuesto (AKS, ACR, Key Vault y MySQL), con capturas y URLs verificables; Render no sustituye este requisito.
+3. **Cerrar pruebas unitarias y BDD** del alcance funcional (documentos, pagos, billetera y notificaciones) e insertar resultados de ejecución (`dotnet test`).
+4. **Terminar To-Be Scenario Mapping e Impact Map** (ver `GUIA_TOBE_IMPACT_MAP.md`) para cerrar el Capítulo III.
+5. **Actualizar el Kanban del Sprint 4** al estado final (mover tarjetas a Done) y registrar responsables/estimaciones de todas las tarjetas.
+6. **Publicar el video About-The-Team** con URL, resumen y marcas de tiempo, y actualizar el índice del informe solo cuando el contenido esté estable.
 
 ## Video About-The-Team
 

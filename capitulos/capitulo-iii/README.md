@@ -4,7 +4,25 @@
 <a id="chapter-3-tobe"></a>
 ## 3.1. To-Be Scenario Mapping
 
-[Pendiente] Incorporar los To-Be Scenario Maps de cada User Persona con las filas Phases, Doing, Thinking y Feeling, explicar cómo se elaboraron y contrastarlos con los escenarios As-Is. La sección de User Stories que ya existe pasa a 3.2.
+Los escenarios To-Be se elaboraron en **UXPressia** a partir de las User Personas y los mapas As-Is del Capítulo II (estudiante Luis y padre/apoderado Patricia). Cada mapa usa las **phases** como columnas del recorrido y las filas **Doing**, **Thinking** y **Feeling**, más el resultado esperado por etapa. El objetivo es mostrar cómo PayID cambia el recorrido actual (fragmentado entre documentos físicos, varias apps y recordatorios manuales) hacia un flujo centralizado en una sola aplicación.
+
+**Cómo se elaboraron:** se tomó cada persona ya definida en UXPressia, se definieron las fases del flujo ideal con PayID y, por fase, se registraron acciones (Doing), dudas o creencias (Thinking) y la curva emocional (Feeling). Luego se contrastó con el As-Is del Cap. II: el To-Be reduce fricción en registro, validación de identidad, gestión de documentos/perfiles y pagos, y cierra con notificaciones y soporte.
+
+### To-Be — Estudiante universitario (Luis)
+
+Fases: Descubrir PayID → Registrarse → Validar DNI → Gestionar tarjetas → Realizar pagos → Recibir notificaciones → Obtener soporte. La curva emocional evoluciona de curiosidad/confianza hacia organización, seguridad, satisfacción y alivio.
+
+![To-Be Scenario Mapping — Estudiante PayID](../../assets/report/cap-3/tobe-estudiante.png)
+
+**Contraste con As-Is:** en el As-Is el estudiante depende de documentos físicos, recargas en canales separados y poco control de alertas; en el To-Be concentra identidad, billetera, pagos y notificaciones en PayID.
+
+### To-Be — Padre / apoderado (Patricia)
+
+Fases: Descubrir PayID → Registrarse → Validar DNI → Vincular perfil familiar → Gestionar documentos → Realizar pagos → Recibir notificaciones. La curva emocional pasa de interés y confianza a seguridad, tranquilidad, comodidad y alivio.
+
+![To-Be Scenario Mapping — Padre/Apoderado PayID](../../assets/report/cap-3/tobe-padre-apoderado.png)
+
+**Contraste con As-Is:** en el As-Is Patricia dispersa documentos familiares, fechas de vencimiento y pagos entre carpetas y aplicaciones; en el To-Be administra perfiles familiares, documentos y pagos desde una sola cuenta con alertas.
 
 <a id="chapter-3-user-stories"></a>
 ## 3.2. User Stories
@@ -48,7 +66,15 @@ Tabla de US
 <a id="chapter-3-impact-map"></a>
 ## 3.3. Impact Map
 
-[Pendiente] Insertar y explicar el Impact Map elaborado con Business Goals SMART, actores/personas, impactos, entregables e historias de usuario.
+El Impact Map se elaboró en **UXPressia** para conectar el objetivo de negocio de PayID con personas, impactos de comportamiento, entregables y User Stories. La lectura es de izquierda a derecha: **Business Goal → Personas → Impacts → Deliverables → User Stories**.
+
+**Business Goal:** ofrecer a los usuarios mayor agilidad para manejar, validar e intercambiar documentos de forma segura y transparente con entidades externas durante el registro y el trámite.
+
+**Personas del mapa:** Estudiante, Gestor de trámite y Administrador. Los impactos del estudiante se centran en consulta rápida de documentos, recepción oportuna, alertas y control seguro (p. ej. 2FA). El gestor busca administrar y organizar solicitudes; el administrador, control documental, trazabilidad, historial y alertas operativas (incluyendo documentación Swagger).
+
+![Impact Map PayID](../../assets/report/cap-3/impact-map.png)
+
+Los deliverables del mapa (registro/validación, consulta de documentos, notificaciones, historial, alertas, autenticación y documentación API) se alinean con las User Stories del Product Backlog (sección 3.2 / 3.4), en especial US1, US3, US9, US16, US17, US21 y US22.
 
 <a id="chapter-3-product-backlog"></a>
 ## 3.4. Product Backlog
