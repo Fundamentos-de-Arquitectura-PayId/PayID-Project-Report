@@ -38,6 +38,7 @@
     <tr><td align="center">3.0</td><td align="center">22/11/2026</td><td align="center">Taquiri Calderón, Jhunior Giussepe</td><td>Actualización de Student Outcome, evidencias de sprints, despliegue, anexos y referencias del informe.</td></tr>
     <tr><td align="center">3.1</td><td align="center">22/11/2026</td><td align="center">Consolidación editorial</td><td>Reorganización de la estructura y conservación de los avances reportados por el equipo.</td></tr>
     <tr><td align="center">3.2</td><td align="center">22/11/2026</td><td align="center">Consolidación editorial</td><td>Portada centrada, registro de versiones simplificado, sección GitFlow e índice completo en el README raíz; Student Outcome y capítulos quedaron en archivos separados.</td></tr>
+    <tr><td align="center">4.0</td><td align="center">30/11/2026</td><td align="center">Taquiri Calderón, Jhunior Giussepe</td><td>Entrega TF1: diagramas de base de datos por microservicio, vista de capas, reportes de pruebas, evidencia del Sprint 1, despliegue en Microsoft Azure (5.4.2) e índice completo según la estructura del Trabajo Final.</td></tr>
   </tbody>
 </table>
 
@@ -89,21 +90,162 @@ La aplicación web, la landing page y la app móvil trabajan principalmente desd
 
 ## Índice
 
-Consulta el índice para navegar por las secciones del informe. El contenido completo se presenta a continuación.
+Índice del informe según la estructura del Trabajo Final del curso (cuatro niveles). Cada entrada enlaza a su sección.
 
-- [Student Outcome: ABET – EAC – Student Outcome 3](#student-outcome)
-- [Capítulo I: Introducción](#chapter-1)
-- [Capítulo II: Requirements & Analysis](#chapter-2)
-- [Capítulo III: Requirements Specification](#chapter-3)
-- [Capítulo IV: Product Architecture Design](#chapter-4)
-  - [ADD Iterations](#add1-backlog)
-- [Capítulo V: Product Implementation, Validation & Deployment](#chapter-5)
-  - [Software Configuration Management](#chapter-5-configuration)
-  - [Sprints y evidencias](#chapter-5-sprints)
-  - [Cloud Architecture Deployment](#chapter-5-cloud)
+- [Registro de versiones del informe](#registro-de-versiones-del-informe)
+- [Student Outcome: ABET – EAC – Student Outcome 3](#student-outcome-abet--eac--student-outcome-3)
+- [CAPÍTULO I: Introducción](#capítulo-i-introducción)
+  - [1.1. Startup Profile](#11-startup-profile)
+    - [1.1.1. Descripción de la Startup](#111-descripción-de-la-startup)
+    - [1.1.2. Perfiles de integrantes del equipo](#112-perfiles-de-integrantes-del-equipo)
+  - [1.2. Solution Profile](#12-solution-profile)
+    - [1.2.1. Nombre de producto](#121-nombre-de-producto)
+    - [1.2.2. Antecedentes y Problemática](#122-antecedentes-y-problemática)
+    - [1.2.3. Lean UX Process](#123-lean-ux-process)
+      - [1.2.3.1. Lean UX Problem Statements](#1231-lean-ux-problem-statements)
+      - [1.2.3.2. Lean UX Assumptions](#1232-lean-ux-assumptions)
+      - [1.2.3.3. Lean UX Hypothesis Statements](#1233-lean-ux-hypothesis-statements)
+      - [1.2.3.4. Lean UX Canvas](#1234-lean-ux-canvas)
+  - [1.3. Segmentos objetivo](#13-segmentos-objetivo)
+- [CAPÍTULO II: Requirements & Analysis](#capítulo-ii-requirements--analysis)
+  - [2.1. Competidores](#21-competidores)
+    - [2.1.1. Análisis competitivo (Comparativa)](#211-análisis-competitivo-comparativa)
+    - [2.1.2. Estrategias y tácticas frente a competidores](#212-estrategias-y-tácticas-frente-a-competidores)
+  - [2.2. Entrevistas](#22-entrevistas)
+    - [2.2.1. Diseño de entrevistas](#221-diseño-de-entrevistas)
+    - [2.2.2. Registro de entrevistas](#222-registro-de-entrevistas)
+    - [2.2.3. Análisis de entrevistas](#223-análisis-de-entrevistas)
+  - [2.3. Needfinding](#23-needfinding)
+    - [2.3.1. User Personas](#231-user-personas)
+    - [2.3.2. User Task Matrix](#232-user-task-matrix)
+    - [2.3.3. Empathy Maps](#233-empathy-maps)
+    - [2.3.4. As-Is Scenario Mapping](#234-as-is-scenario-mapping)
+    - [2.3.5. Big Picture EventStorming](#235-big-picture-eventstorming)
+    - [2.3.6. Ubiquitous Language](#236-ubiquitous-language)
+- [CAPÍTULO III: Requirements Specification](#capítulo-iii-requirements-specification)
+  - [3.1. To-Be Scenario Mapping](#31-to-be-scenario-mapping)
+  - [3.2. User Stories](#32-user-stories)
+  - [3.3. Impact Map](#33-impact-map)
+  - [3.4. Product Backlog](#34-product-backlog)
+- [CAPÍTULO IV: Product Architecture Design](#capítulo-iv-product-architecture-design)
+  - [4.1. Design Concepts, ViewPoints & ER Diagrams](#41-design-concepts-viewpoints--er-diagrams)
+    - [4.1.1. Principles Statements](#411-principles-statements)
+    - [4.1.2. Approaches Statements](#412-approaches-statements)
+    - [4.1.3. Context Diagram](#413-context-diagram)
+    - [4.1.4. Approach Driven ViewPoints Diagrams](#414-approach-driven-viewpoints-diagrams)
+    - [4.1.5. Relational / Non Relational Database Diagram](#415-relational--non-relational-database-diagram)
+    - [4.1.6. Design Patterns](#416-design-patterns)
+    - [4.1.7. Tactics](#417-tactics)
+  - [4.2. Architectural Drivers](#42-architectural-drivers)
+    - [4.2.1. Design Purpose](#421-design-purpose)
+    - [4.2.2. Primary Functionality (Primary User Stories)](#422-primary-functionality-primary-user-stories)
+    - [4.2.3. Quality Attribute Scenarios](#423-quality-attribute-scenarios)
+    - [4.2.4. Constraints](#424-constraints)
+    - [4.2.5. Architectural Concerns](#425-architectural-concerns)
+  - [4.3. ADD Iterations](#43-add-iterations)
+    - [4.3.1. Iteration 1: Global System Structure](#431-iteration-1-global-system-structure)
+      - [4.3.1.1. Architectural Design Backlog 1](#4311-architectural-design-backlog-1)
+      - [4.3.1.2. Establish Iteration Goal by Selecting Drivers](#4312-establish-iteration-goal-by-selecting-drivers)
+      - [4.3.1.3. Choose One or More Elements of the System to Refine](#4313-choose-one-or-more-elements-of-the-system-to-refine)
+      - [4.3.1.4. Choose One or More Design Concepts That Satisfy the Selected Drivers](#4314-choose-one-or-more-design-concepts-that-satisfy-the-selected-drivers)
+      - [4.3.1.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces](#4315-instantiate-architectural-elements-allocate-responsibilities-and-define-interfaces)
+      - [4.3.1.6. Sketch Views (C4 & UML) and Record Design Decisions](#4316-sketch-views-c4--uml-and-record-design-decisions)
+      - [4.3.1.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)](#4317-analysis-of-current-design-and-review-iteration-goal-kanban-board)
+    - [4.3.2. Iteration 2: Validación de Identidad y Gestión de Documentos Digitales](#432-iteration-2-validación-de-identidad-y-gestión-de-documentos-digitales)
+      - [4.3.2.1. Architectural Design Backlog 2](#4321-architectural-design-backlog-2)
+      - [4.3.2.2. Establish Iteration Goal by Selecting Drivers](#4322-establish-iteration-goal-by-selecting-drivers)
+      - [4.3.2.3. Choose One or More Elements of the System to Refine](#4323-choose-one-or-more-elements-of-the-system-to-refine)
+      - [4.3.2.4. Choose One or More Design Concepts That Satisfy the Selected Drivers](#4324-choose-one-or-more-design-concepts-that-satisfy-the-selected-drivers)
+      - [4.3.2.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces](#4325-instantiate-architectural-elements-allocate-responsibilities-and-define-interfaces)
+      - [4.3.2.6. Sketch Views (C4 & UML) and Record Design Decisions](#4326-sketch-views-c4--uml-and-record-design-decisions)
+      - [4.3.2.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)](#4327-analysis-of-current-design-and-review-iteration-goal-kanban-board)
+    - [4.3.3. Iteration 3: Pagos, Recargas y Billetera Digital](#433-iteration-3-pagos-recargas-y-billetera-digital)
+      - [4.3.3.1. Architectural Design Backlog 3](#4331-architectural-design-backlog-3)
+      - [4.3.3.2. Establish Iteration Goal by Selecting Drivers](#4332-establish-iteration-goal-by-selecting-drivers)
+      - [4.3.3.3. Choose One or More Elements of the System to Refine](#4333-choose-one-or-more-elements-of-the-system-to-refine)
+      - [4.3.3.4. Choose One or More Design Concepts That Satisfy the Selected Drivers](#4334-choose-one-or-more-design-concepts-that-satisfy-the-selected-drivers)
+      - [4.3.3.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces](#4335-instantiate-architectural-elements-allocate-responsibilities-and-define-interfaces)
+      - [4.3.3.6. Sketch Views (C4 & UML) and Record Design Decisions](#4336-sketch-views-c4--uml-and-record-design-decisions)
+      - [4.3.3.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)](#4337-analysis-of-current-design-and-review-iteration-goal-kanban-board)
+    - [4.3.4. Iteration 4: Seguridad, Autenticación y Protección de Datos](#434-iteration-4-seguridad-autenticación-y-protección-de-datos)
+      - [4.3.4.1. Architectural Design Backlog 4](#4341-architectural-design-backlog-4)
+      - [4.3.4.2. Establish Iteration Goal by Selecting Drivers](#4342-establish-iteration-goal-by-selecting-drivers)
+      - [4.3.4.3. Choose One or More Elements of the System to Refine](#4343-choose-one-or-more-elements-of-the-system-to-refine)
+      - [4.3.4.4. Choose One or More Design Concepts That Satisfy the Selected Drivers](#4344-choose-one-or-more-design-concepts-that-satisfy-the-selected-drivers)
+      - [4.3.4.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces](#4345-instantiate-architectural-elements-allocate-responsibilities-and-define-interfaces)
+      - [4.3.4.6. Sketch Views (C4 & UML) and Record Design Decisions](#4346-sketch-views-c4--uml-and-record-design-decisions)
+      - [4.3.4.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)](#4347-analysis-of-current-design-and-review-iteration-goal-kanban-board)
+    - [4.3.5. Iteration 5: Notificaciones, Alertas y Seguimiento de Trámites](#435-iteration-5-notificaciones-alertas-y-seguimiento-de-trámites)
+      - [4.3.5.1. Architectural Design Backlog 5](#4351-architectural-design-backlog-5)
+      - [4.3.5.2. Establish Iteration Goal by Selecting Drivers](#4352-establish-iteration-goal-by-selecting-drivers)
+      - [4.3.5.3. Choose One or More Elements of the System to Refine](#4353-choose-one-or-more-elements-of-the-system-to-refine)
+      - [4.3.5.4. Choose One or More Design Concepts That Satisfy the Selected Drivers](#4354-choose-one-or-more-design-concepts-that-satisfy-the-selected-drivers)
+      - [4.3.5.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces](#4355-instantiate-architectural-elements-allocate-responsibilities-and-define-interfaces)
+      - [4.3.5.6. Sketch Views (C4 & UML) and Record Design Decisions](#4356-sketch-views-c4--uml-and-record-design-decisions)
+      - [4.3.5.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)](#4357-analysis-of-current-design-and-review-iteration-goal-kanban-board)
+- [CAPÍTULO V: Product Implementation, Validation & Deployment](#capítulo-v-product-implementation-validation--deployment)
+  - [5.1. Testing Suites & General Patterns](#51-testing-suites--general-patterns)
+    - [5.1.1. Backend Application Core Testing Suite](#511-backend-application-core-testing-suite)
+    - [5.1.2. Pattern Based Backend Application(s)](#512-pattern-based-backend-applications)
+    - [5.1.3. Pattern Based Custom Software Library](#513-pattern-based-custom-software-library)
+    - [5.1.4. Framework Pattern Driven Refactoring Report](#514-framework-pattern-driven-refactoring-report)
+  - [5.2. Software Configuration Management](#52-software-configuration-management)
+    - [5.2.1. Software Development Environment Configuration](#521-software-development-environment-configuration)
+    - [5.2.2. Source Code Management](#522-source-code-management)
+    - [5.2.3. Source Code Style Guide & Conventions](#523-source-code-style-guide--conventions)
+    - [5.2.4. Software Deployment Configuration](#524-software-deployment-configuration)
+      - [5.2.4.1. Container Packaging and Deployment Evidence](#5241-container-packaging-and-deployment-evidence)
+    - [5.2.5. Backend Code Structure and Conventions](#525-backend-code-structure-and-conventions)
+  - [5.3. Microservices Implementation](#53-microservices-implementation)
+    - [5.3.1. Sprint 1](#531-sprint-1)
+      - [5.3.1.1. Sprint Backlog 1](#5311-sprint-backlog-1)
+      - [5.3.1.2. Development Evidence for Sprint Review](#5312-development-evidence-for-sprint-review)
+      - [5.3.1.3. Testing Suite Evidence for Sprint Review](#5313-testing-suite-evidence-for-sprint-review)
+      - [5.3.1.4. Execution Evidence for Sprint Review](#5314-execution-evidence-for-sprint-review)
+      - [5.3.1.5. Microservices Documentation Evidence for Sprint Review](#5315-microservices-documentation-evidence-for-sprint-review)
+      - [5.3.1.6. Software Deployment Evidence for Sprint Review](#5316-software-deployment-evidence-for-sprint-review)
+      - [5.3.1.7. Team Collaboration Insights during Sprint](#5317-team-collaboration-insights-during-sprint)
+      - [5.3.1.8. Kanban Board](#5318-kanban-board)
+    - [5.3.2. Sprint 2](#532-sprint-2)
+      - [5.3.2.1. Sprint Backlog 2](#5321-sprint-backlog-2)
+      - [5.3.2.2. Development Evidence for Sprint Review](#5322-development-evidence-for-sprint-review)
+      - [5.3.2.3. Testing Suite Evidence for Sprint Review](#5323-testing-suite-evidence-for-sprint-review)
+      - [5.3.2.4. Execution Evidence for Sprint Review](#5324-execution-evidence-for-sprint-review)
+      - [5.3.2.5. Microservices Documentation Evidence for Sprint Review](#5325-microservices-documentation-evidence-for-sprint-review)
+      - [5.3.2.6. Software Deployment Evidence for Sprint Review](#5326-software-deployment-evidence-for-sprint-review)
+      - [5.3.2.7. Team Collaboration Insights During Sprint](#5327-team-collaboration-insights-during-sprint)
+      - [5.3.2.8. Kanban Board](#5328-kanban-board)
+    - [5.3.3. Sprint 3](#533-sprint-3)
+      - [5.3.3.1. Sprint Backlog 3](#5331-sprint-backlog-3)
+      - [5.3.3.2. Development Evidence for Sprint Review](#5332-development-evidence-for-sprint-review)
+      - [5.3.3.3. Testing Suite Evidence for Sprint Review](#5333-testing-suite-evidence-for-sprint-review)
+      - [5.3.3.4. Execution Evidence for Sprint Review](#5334-execution-evidence-for-sprint-review)
+      - [5.3.3.5. Microservices Documentation Evidence for Sprint Review](#5335-microservices-documentation-evidence-for-sprint-review)
+      - [5.3.3.6. Software Deployment Evidence for Sprint Review](#5336-software-deployment-evidence-for-sprint-review)
+      - [5.3.3.7. Team Collaboration Insights during Sprint](#5337-team-collaboration-insights-during-sprint)
+      - [5.3.3.8. Kanban Board](#5338-kanban-board)
+    - [5.3.4. Sprint 4](#534-sprint-4)
+      - [5.3.4.1. Sprint Backlog 4](#5341-sprint-backlog-4)
+      - [5.3.4.2. Development Evidence for Sprint Review](#5342-development-evidence-for-sprint-review)
+      - [5.3.4.3. Testing Suite Evidence for Sprint Review](#5343-testing-suite-evidence-for-sprint-review)
+      - [5.3.4.4. Execution Evidence for Sprint Review](#5344-execution-evidence-for-sprint-review)
+      - [5.3.4.5. Microservices Documentation Evidence for Sprint Review](#5345-microservices-documentation-evidence-for-sprint-review)
+      - [5.3.4.6. Software Deployment Evidence for Sprint Review](#5346-software-deployment-evidence-for-sprint-review)
+      - [5.3.4.7. Team Collaboration Insights during Sprint](#5347-team-collaboration-insights-during-sprint)
+      - [5.3.4.8. Kanban Board](#5348-kanban-board)
+  - [5.4. Microservices Deployment](#54-microservices-deployment)
+    - [5.4.1. Cloud Architecture Diagram](#541-cloud-architecture-diagram)
+    - [5.4.2. Cloud Architecture Deployment](#542-cloud-architecture-deployment)
 - [Conclusiones](#conclusiones)
-- [Referencias bibliográficas](#referencias)
+  - [Conclusiones y recomendaciones](#conclusiones-y-recomendaciones)
+  - [Video About-The-Team](#video-about-the-team)
+- [Referencias bibliográficas](#referencias-bibliográficas)
 - [Anexos](#anexos)
+  - [Anexo B: Final Individual Member Performance Report](#anexo-b-final-individual-member-performance-report)
+  - [Anexo C: Matriz de cumplimiento de rúbricas](#anexo-c-matriz-de-cumplimiento-de-rúbricas)
+  - [Anexo D: Cronograma de entregables](#anexo-d-cronograma-de-entregables)
+  - [Anexo E: Términos y condiciones de servicio](#anexo-e-términos-y-condiciones-de-servicio)
+  - [Anexo F: Registro completo de commits de los integrantes](#anexo-f-registro-completo-de-commits-de-los-integrantes)
 - [Links](#links)
 - [Uso de herramientas de IA](#uso-de-herramientas-de-ia)
 
@@ -904,11 +1046,11 @@ Raul Hiroshi Tasayco Osorio
 <a id="chapter-4"></a>
 # CAPÍTULO IV: Product Architecture Design
 
-## 4.1 Design Concepts, ViewPoints & ER Diagrams
+## 4.1. Design Concepts, ViewPoints & ER Diagrams
 
 Esta sección se centra en los conceptos fundamentales de diseño, los diferentes puntos de vista que adoptaremos para comprender y comunicar la arquitectura, y los diagramas de Entidad-Relación para modelar los datos de PayID.
 
-### 4.1.1 Principles Statements
+### 4.1.1. Principles Statements
 
 ### Principios SOLID
 
@@ -964,7 +1106,7 @@ El sistema debe poder desplegarse en cualquier proveedor cloud (Azure, AWS, GCP)
 
 El sistema debe cumplir con las leyes peruanas (Ley N° 29733, normativas SBS y SUNAT), garantizando la privacidad y seguridad de los datos.
 
-### 4.1.2 Approaches Statements
+### 4.1.2. Approaches Statements
 
 Los enfoques metodológicos de PayID son las estrategias que guiarán el diseño, desarrollo y despliegue del sistema. Estos enfoques aseguran que la arquitectura esté alineada con las mejores prácticas de la industria y con los objetivos del negocio.
 
@@ -1059,7 +1201,7 @@ Diseñaremos las interfaces REST de cada microservicio antes de implementar la l
 - Scrum
 - Trabajaremos en Sprints iterativos e incrementales (2 semanas cada uno) con Sprint Backlog, Daily Standups, Sprint Review y Retrospectiva.
 
-### 4.1.3 Context Diagram
+### 4.1.3. Context Diagram
 
 El diagrama de contexto de PayID muestra el sistema como una caja negra, identificando los actores que interactúan con él y los sistemas externos con los que se integra.
 
@@ -1081,7 +1223,7 @@ Sistemas externos:
 
 ![Imagen](assets/report/cap-4/img-9dc0056e32.png)
 
-### 4.1.4 Approach Driven ViewPoints Diagrams
+### 4.1.4. Approach Driven ViewPoints Diagrams
 
 Container diagram:
 
@@ -1137,7 +1279,7 @@ En la migración a microservicios ([PayID-Backend-Microservices](https://github.
 
 Fuente: carpetas de `src/Services/<Servicio>/PayId.<Servicio>.<Capa>` en `main` (commit `0f7c115`). En 7 servicios las interfaces de repositorio están en `Domain/Repositories`. Identity y Payments las declaran como puertos de salida en `Application/Ports/Out`. `src/BuildingBlocks/PayId.Shared` agrupa los bloques comunes: clases base de dominio y aplicación, mensajería Kafka con Outbox, persistencia y `ServiceDefaults` (JWT, Swagger, health checks y OpenTelemetry).
 
-### 4.1.5 Relational / Non Relational Database Diagram
+### 4.1.5. Relational / Non Relational Database Diagram
 
 **Modelo del backend monolítico (Sprints 1 a 3, PayID-Backend).** PayID utiliza una base de datos relacional MySQL, configurada mediante el proveedor Pomelo de Entity Framework Core. El modelo contiene nueve tablas: Users, Documents, Payments, Notifications, SupportTickets, PaymentCards, TransportCards, PaymentTransactions y TransportTransactions. Cada tabla posee una clave primaria Id de tipo char(36), correspondiente a Guid en C#. Los campos UserId, PaymentCardId y TransportCardId permiten identificar asociaciones entre registros. Los estados y tipos enumerados se almacenan como int; los importes y saldos utilizan decimal(65,30) en el snapshot revisado. No se encontró una base no relacional configurada en el backend.
 
@@ -1204,7 +1346,7 @@ Criterios de los diagramas:
 
 ![Diagrama de base de datos del microservicio Audit](assets/report/cap-4/tf1-audit.png)
 
-### 4.1.6 Design Patterns
+### 4.1.6. Design Patterns
 
 La implementación de PayID combina patrones de diseño y de arquitectura para distribuir responsabilidades y reducir el acoplamiento. Se identifican los siguientes mecanismos en el código fuente:
 
@@ -3589,7 +3731,7 @@ Gateway: http://localhost:8080
 Resultado: 10 correctas, 0 con error
 ```
 
-**Estado al cierre TF1:** la infraestructura ya está creada en Azure con Azure CLI y el script `scripts/deploy-azure-cloudshell.sh`, sin usar el workflow OIDC (ver 5.4.2). Faltan las Container Apps de los servicios, la URL pública del gateway y la prueba de humo contra la nube.
+**Estado al cierre TF1:** la solución está desplegada en Microsoft Azure Container Apps con Azure CLI y el script `scripts/deploy-azure-cloudshell.sh`, sin usar el workflow OIDC. La prueba de humo contra la URL pública dio 10 correctas y 0 con error (ver 5.4.2).
 
 **Nueva ejecución integrada (30/11/2026, commit `0f7c115` de `main`).** Salida de `docker compose ps`:
 
@@ -3753,9 +3895,10 @@ flowchart LR
 |---|---|
 | Plantilla Bicep de toda la infraestructura | Lista y validada en CI (job `bicep`). La rama [`feature/azure-kafka-container`](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/feature/azure-kafka-container/deploy/azure/main.bicep) agrega Kafka y MySQL como Container Apps. |
 | Infraestructura en Azure (grupo `rg-payid`, región Central US) | **Desplegada.** El despliegue `payid-infra` terminó en estado *Succeeded* el 30/11/2026 a las 22:25 UTC. |
-| Imágenes en Azure Container Registry (etiqueta `88f0200`) | Subidas: `payid-gateway`, `apache/kafka`, `library/mysql` y 5 servicios (Security, Documents, Payments, Academic y Audit). En curso: Identity, Users, Notifications y Compliance. |
-| Container Apps (Kafka, MySQL, 9 servicios y gateway) y URL pública | **Pendiente.** |
-| Prueba de humo contra la nube | **Pendiente.** |
+| Imágenes en Azure Container Registry (etiqueta `88f0200`) | **Subidas.** `payid-gateway`, los 9 servicios, `apache/kafka` y `library/mysql`. |
+| Container Apps (Kafka, MySQL, 9 servicios y gateway) | **Desplegadas.** Las 12 apps en estado *Running*. |
+| URL pública del API Gateway | [https://api-gateway.kindbeach-fcf1d02a.centralus.azurecontainerapps.io](https://api-gateway.kindbeach-fcf1d02a.centralus.azurecontainerapps.io) |
+| Prueba de humo contra la nube | **10 correctas, 0 con error** (30/11/2026, 23:22 UTC). |
 
 **Decisiones por las restricciones de Azure for Students:**
 
@@ -3763,6 +3906,7 @@ flowchart LR
 - Azure Database for MySQL Flexible Server respondió `ProvisionNotSupportedForRegion` en Central US, Canada Central, South Central US y North Central US. Por eso MySQL 8.0 corre como Container App interna (parámetro `database=container`). Esta base no tiene almacenamiento persistente: los datos se pierden si el contenedor se reinicia. Sirve para la demostración, no para producción.
 - Kafka 3.8.1 (modo KRaft, un nodo) corre como Container App con ingress TCP interno en el puerto 9092, en lugar de Azure Event Hubs (parámetro `messaging=container`).
 - ACR Tasks está bloqueado en la suscripción (`TasksOperationsNotAllowed`). Las imágenes se construyeron en local con `docker compose build` y se subieron con `docker push`.
+- En el primer intento los servicios no podían conectarse a MySQL: con `SslMode=None`, MySQL 8 rechaza la autenticación `caching_sha2_password`. La cadena de conexión pasó a `SslMode=Preferred;AllowPublicKeyRetrieval=True` (commit `45a4c03`) y, tras redesplegar, todos los servicios aplicaron sus migraciones.
 - No se usó el workflow OIDC. El despliegue se hizo a mano con Azure CLI y el script [`scripts/deploy-azure-cloudshell.sh`](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/feature/azure-kafka-container/scripts/deploy-azure-cloudshell.sh). Los secretos (contraseña de MySQL y secreto JWT) se generan en local, se guardan en Key Vault y no se versionan.
 
 **Recursos creados** (salida de `az resource list -g rg-payid -o table`):
@@ -3802,7 +3946,63 @@ docker push payidacrxeqtyy4cl5tc6.azurecr.io/payid-<servicio>:88f0200
 
 *Figura: entorno `payid-env` en estado "Correcto", con perfiles de carga de trabajo, integrado a la VNet `payid-vnet` (subred `container-apps`). Al momento de la captura tiene 0 aplicaciones porque las Container Apps de los servicios aún no se habían desplegado.*
 
-[Pendiente captura] (1) Lista de Container Apps en estado *Running*; (2) `/health` y Swagger respondiendo desde la URL pública del gateway; (3) salida de la prueba de humo contra la nube.
+**Respuesta de `/health` desde la URL pública** (`curl -i https://api-gateway.kindbeach-fcf1d02a.centralus.azurecontainerapps.io/health`):
+
+```text
+HTTP/1.1 200 OK
+content-type: text/plain
+date: Mon, 30 Nov 2026 23:23:37 GMT
+server: Kestrel
+cache-control: no-store, no-cache
+expires: Thu, 01 Jan 1970 00:00:00 GMT
+pragma: no-cache
+transfer-encoding: chunked
+
+Healthy
+```
+
+**Prueba de humo contra la nube** (`./scripts/deploy-azure-cloudshell.sh smoke`). Recorre el gateway público: registro e inicio de sesión, evento `UserRegistered` por Kafka, consentimientos, recarga idempotente y eventos `PaymentCompleted` hacia Notificaciones y Auditoría. Al final lista las Container Apps:
+
+```text
+==> Smoke test contra https://api-gateway.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+Healthy
+Gateway: https://api-gateway.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+  OK   GET /health (200)
+Identidad
+  OK   POST /api/v1/users (201)
+  OK   POST /api/v1/auth/login (token emitido) (yes)
+Eventos UserRegistered por Kafka
+  OK   Usuarios crea el perfil (200)
+Compliance
+  OK   GET /api/v1/compliance/consents (200)
+Pagos (recarga idempotente)
+  OK   POST /api/v1/payments/top-ups (201)
+  OK   POST top-ups repetido (idempotente) (200)
+Notificaciones y Auditoría (eventos PaymentCompleted por Kafka)
+  OK   Notificaciones registra el pago (True)
+  OK   Auditoría registra UserRegistered (1)
+  OK   Auditoría registra PaymentCompleted (1)
+
+Resultado: 10 correctas, 0 con error
+App                    Estado    Fqdn
+---------------------  --------  ---------------------------------------------------------------------------------
+kafka                  Running   kafka.internal.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+mysql                  Running   mysql.internal.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+academic-service       Running   academic-service.internal.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+notifications-service  Running   notifications-service.internal.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+audit-service          Running   audit-service.internal.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+compliance-service     Running   compliance-service.internal.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+users-service          Running   users-service.internal.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+payments-service       Running   payments-service.internal.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+security-service       Running   security-service.internal.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+documents-service      Running   documents-service.internal.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+identity-service       Running   identity-service.internal.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+api-gateway            Running   api-gateway.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+```
+
+*Swagger:* cada microservicio publica Swagger UI, pero en Azure los 9 servicios tienen ingress interno y el gateway no enruta `/swagger`, así que no es accesible desde la URL pública. La documentación OpenAPI de cada servicio está en 5.3.4.5.
+
+[Pendiente captura] Lista de Container Apps en estado *Running* en el portal de Azure.
 
 Las versiones anteriores publicadas en Render (backend modular), GitHub Pages (web) y GitHub Releases (APK) se mantienen como referencia. No sustituyen el despliegue en Azure que exige el TF1.
 
@@ -4049,7 +4249,7 @@ Semanas y hitos según el cronograma del curso. Estado al 22/11/2026 (semana 13)
 | Capítulo V: 5.3.3 Sprint 3 y Kanban Board | S12 | Avance 4 / TB4 | Parcial (backlog, pruebas y Kanban pendientes) |
 | Práctica calificada (PC) | S13 | PC | Según cronograma (no forma parte del informe) |
 | Capítulo V: 5.3.4 Sprint 4 y Kanban Board | S15 | TF1 | Parcial (desarrollo, pruebas, documentación OpenAPI y colaboración documentados; faltan capturas y el Kanban final) |
-| Capítulo V: 5.4 Microservices Deployment | S15 | TF1 | Parcial (infraestructura creada en Azure en `rg-payid`; faltan las Container Apps de los servicios, la URL pública y la prueba de humo) |
+| Capítulo V: 5.4 Microservices Deployment | S15 | TF1 | Cumplido (12 Container Apps en Azure, URL pública del gateway y prueba de humo 10/10; falta la captura de Container Apps del portal) |
 | Informe del trabajo final y DD | S15 | TF1 + DD | Parcial (versión 3.0) |
 | Examen EB1 | S16 | EB1 | Según cronograma (no forma parte del informe) |
 

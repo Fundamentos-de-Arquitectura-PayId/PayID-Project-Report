@@ -1,11 +1,11 @@
 <a id="chapter-4"></a>
 # CAPÍTULO IV: Product Architecture Design
 
-## 4.1 Design Concepts, ViewPoints & ER Diagrams
+## 4.1. Design Concepts, ViewPoints & ER Diagrams
 
 Esta sección se centra en los conceptos fundamentales de diseño, los diferentes puntos de vista que adoptaremos para comprender y comunicar la arquitectura, y los diagramas de Entidad-Relación para modelar los datos de PayID.
 
-### 4.1.1 Principles Statements
+### 4.1.1. Principles Statements
 
 ### Principios SOLID
 
@@ -61,7 +61,7 @@ El sistema debe poder desplegarse en cualquier proveedor cloud (Azure, AWS, GCP)
 
 El sistema debe cumplir con las leyes peruanas (Ley N° 29733, normativas SBS y SUNAT), garantizando la privacidad y seguridad de los datos.
 
-### 4.1.2 Approaches Statements
+### 4.1.2. Approaches Statements
 
 Los enfoques metodológicos de PayID son las estrategias que guiarán el diseño, desarrollo y despliegue del sistema. Estos enfoques aseguran que la arquitectura esté alineada con las mejores prácticas de la industria y con los objetivos del negocio.
 
@@ -156,7 +156,7 @@ Diseñaremos las interfaces REST de cada microservicio antes de implementar la l
 - Scrum
 - Trabajaremos en Sprints iterativos e incrementales (2 semanas cada uno) con Sprint Backlog, Daily Standups, Sprint Review y Retrospectiva.
 
-### 4.1.3 Context Diagram
+### 4.1.3. Context Diagram
 
 El diagrama de contexto de PayID muestra el sistema como una caja negra, identificando los actores que interactúan con él y los sistemas externos con los que se integra.
 
@@ -178,7 +178,7 @@ Sistemas externos:
 
 ![Imagen](../../assets/report/cap-4/img-9dc0056e32.png)
 
-### 4.1.4 Approach Driven ViewPoints Diagrams
+### 4.1.4. Approach Driven ViewPoints Diagrams
 
 Container diagram:
 
@@ -234,7 +234,7 @@ En la migración a microservicios ([PayID-Backend-Microservices](https://github.
 
 Fuente: carpetas de `src/Services/<Servicio>/PayId.<Servicio>.<Capa>` en `main` (commit `0f7c115`). En 7 servicios las interfaces de repositorio están en `Domain/Repositories`. Identity y Payments las declaran como puertos de salida en `Application/Ports/Out`. `src/BuildingBlocks/PayId.Shared` agrupa los bloques comunes: clases base de dominio y aplicación, mensajería Kafka con Outbox, persistencia y `ServiceDefaults` (JWT, Swagger, health checks y OpenTelemetry).
 
-### 4.1.5 Relational / Non Relational Database Diagram
+### 4.1.5. Relational / Non Relational Database Diagram
 
 **Modelo del backend monolítico (Sprints 1 a 3, PayID-Backend).** PayID utiliza una base de datos relacional MySQL, configurada mediante el proveedor Pomelo de Entity Framework Core. El modelo contiene nueve tablas: Users, Documents, Payments, Notifications, SupportTickets, PaymentCards, TransportCards, PaymentTransactions y TransportTransactions. Cada tabla posee una clave primaria Id de tipo char(36), correspondiente a Guid en C#. Los campos UserId, PaymentCardId y TransportCardId permiten identificar asociaciones entre registros. Los estados y tipos enumerados se almacenan como int; los importes y saldos utilizan decimal(65,30) en el snapshot revisado. No se encontró una base no relacional configurada en el backend.
 
@@ -301,7 +301,7 @@ Criterios de los diagramas:
 
 ![Diagrama de base de datos del microservicio Audit](../../assets/report/cap-4/tf1-audit.png)
 
-### 4.1.6 Design Patterns
+### 4.1.6. Design Patterns
 
 La implementación de PayID combina patrones de diseño y de arquitectura para distribuir responsabilidades y reducir el acoplamiento. Se identifican los siguientes mecanismos en el código fuente:
 

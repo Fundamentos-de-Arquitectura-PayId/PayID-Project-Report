@@ -1251,7 +1251,7 @@ Gateway: http://localhost:8080
 Resultado: 10 correctas, 0 con error
 ```
 
-**Estado al cierre TF1:** la infraestructura ya está creada en Azure con Azure CLI y el script `scripts/deploy-azure-cloudshell.sh`, sin usar el workflow OIDC (ver 5.4.2). Faltan las Container Apps de los servicios, la URL pública del gateway y la prueba de humo contra la nube.
+**Estado al cierre TF1:** la solución está desplegada en Microsoft Azure Container Apps con Azure CLI y el script `scripts/deploy-azure-cloudshell.sh`, sin usar el workflow OIDC. La prueba de humo contra la URL pública dio 10 correctas y 0 con error (ver 5.4.2).
 
 **Nueva ejecución integrada (30/11/2026, commit `0f7c115` de `main`).** Salida de `docker compose ps`:
 
@@ -1415,9 +1415,10 @@ flowchart LR
 |---|---|
 | Plantilla Bicep de toda la infraestructura | Lista y validada en CI (job `bicep`). La rama [`feature/azure-kafka-container`](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/feature/azure-kafka-container/deploy/azure/main.bicep) agrega Kafka y MySQL como Container Apps. |
 | Infraestructura en Azure (grupo `rg-payid`, región Central US) | **Desplegada.** El despliegue `payid-infra` terminó en estado *Succeeded* el 30/11/2026 a las 22:25 UTC. |
-| Imágenes en Azure Container Registry (etiqueta `88f0200`) | Subidas: `payid-gateway`, `apache/kafka`, `library/mysql` y 5 servicios (Security, Documents, Payments, Academic y Audit). En curso: Identity, Users, Notifications y Compliance. |
-| Container Apps (Kafka, MySQL, 9 servicios y gateway) y URL pública | **Pendiente.** |
-| Prueba de humo contra la nube | **Pendiente.** |
+| Imágenes en Azure Container Registry (etiqueta `88f0200`) | **Subidas.** `payid-gateway`, los 9 servicios, `apache/kafka` y `library/mysql`. |
+| Container Apps (Kafka, MySQL, 9 servicios y gateway) | **Desplegadas.** Las 12 apps en estado *Running*. |
+| URL pública del API Gateway | [https://api-gateway.kindbeach-fcf1d02a.centralus.azurecontainerapps.io](https://api-gateway.kindbeach-fcf1d02a.centralus.azurecontainerapps.io) |
+| Prueba de humo contra la nube | **10 correctas, 0 con error** (30/11/2026, 23:22 UTC). |
 
 **Decisiones por las restricciones de Azure for Students:**
 
@@ -1425,6 +1426,7 @@ flowchart LR
 - Azure Database for MySQL Flexible Server respondió `ProvisionNotSupportedForRegion` en Central US, Canada Central, South Central US y North Central US. Por eso MySQL 8.0 corre como Container App interna (parámetro `database=container`). Esta base no tiene almacenamiento persistente: los datos se pierden si el contenedor se reinicia. Sirve para la demostración, no para producción.
 - Kafka 3.8.1 (modo KRaft, un nodo) corre como Container App con ingress TCP interno en el puerto 9092, en lugar de Azure Event Hubs (parámetro `messaging=container`).
 - ACR Tasks está bloqueado en la suscripción (`TasksOperationsNotAllowed`). Las imágenes se construyeron en local con `docker compose build` y se subieron con `docker push`.
+- En el primer intento los servicios no podían conectarse a MySQL: con `SslMode=None`, MySQL 8 rechaza la autenticación `caching_sha2_password`. La cadena de conexión pasó a `SslMode=Preferred;AllowPublicKeyRetrieval=True` (commit `45a4c03`) y, tras redesplegar, todos los servicios aplicaron sus migraciones.
 - No se usó el workflow OIDC. El despliegue se hizo a mano con Azure CLI y el script [`scripts/deploy-azure-cloudshell.sh`](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/feature/azure-kafka-container/scripts/deploy-azure-cloudshell.sh). Los secretos (contraseña de MySQL y secreto JWT) se generan en local, se guardan en Key Vault y no se versionan.
 
 **Recursos creados** (salida de `az resource list -g rg-payid -o table`):
@@ -1464,6 +1466,62 @@ docker push payidacrxeqtyy4cl5tc6.azurecr.io/payid-<servicio>:88f0200
 
 *Figura: entorno `payid-env` en estado "Correcto", con perfiles de carga de trabajo, integrado a la VNet `payid-vnet` (subred `container-apps`). Al momento de la captura tiene 0 aplicaciones porque las Container Apps de los servicios aún no se habían desplegado.*
 
-[Pendiente captura] (1) Lista de Container Apps en estado *Running*; (2) `/health` y Swagger respondiendo desde la URL pública del gateway; (3) salida de la prueba de humo contra la nube.
+**Respuesta de `/health` desde la URL pública** (`curl -i https://api-gateway.kindbeach-fcf1d02a.centralus.azurecontainerapps.io/health`):
+
+```text
+HTTP/1.1 200 OK
+content-type: text/plain
+date: Mon, 30 Nov 2026 23:23:37 GMT
+server: Kestrel
+cache-control: no-store, no-cache
+expires: Thu, 01 Jan 1970 00:00:00 GMT
+pragma: no-cache
+transfer-encoding: chunked
+
+Healthy
+```
+
+**Prueba de humo contra la nube** (`./scripts/deploy-azure-cloudshell.sh smoke`). Recorre el gateway público: registro e inicio de sesión, evento `UserRegistered` por Kafka, consentimientos, recarga idempotente y eventos `PaymentCompleted` hacia Notificaciones y Auditoría. Al final lista las Container Apps:
+
+```text
+==> Smoke test contra https://api-gateway.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+Healthy
+Gateway: https://api-gateway.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+  OK   GET /health (200)
+Identidad
+  OK   POST /api/v1/users (201)
+  OK   POST /api/v1/auth/login (token emitido) (yes)
+Eventos UserRegistered por Kafka
+  OK   Usuarios crea el perfil (200)
+Compliance
+  OK   GET /api/v1/compliance/consents (200)
+Pagos (recarga idempotente)
+  OK   POST /api/v1/payments/top-ups (201)
+  OK   POST top-ups repetido (idempotente) (200)
+Notificaciones y Auditoría (eventos PaymentCompleted por Kafka)
+  OK   Notificaciones registra el pago (True)
+  OK   Auditoría registra UserRegistered (1)
+  OK   Auditoría registra PaymentCompleted (1)
+
+Resultado: 10 correctas, 0 con error
+App                    Estado    Fqdn
+---------------------  --------  ---------------------------------------------------------------------------------
+kafka                  Running   kafka.internal.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+mysql                  Running   mysql.internal.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+academic-service       Running   academic-service.internal.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+notifications-service  Running   notifications-service.internal.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+audit-service          Running   audit-service.internal.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+compliance-service     Running   compliance-service.internal.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+users-service          Running   users-service.internal.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+payments-service       Running   payments-service.internal.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+security-service       Running   security-service.internal.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+documents-service      Running   documents-service.internal.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+identity-service       Running   identity-service.internal.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+api-gateway            Running   api-gateway.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
+```
+
+*Swagger:* cada microservicio publica Swagger UI, pero en Azure los 9 servicios tienen ingress interno y el gateway no enruta `/swagger`, así que no es accesible desde la URL pública. La documentación OpenAPI de cada servicio está en 5.3.4.5.
+
+[Pendiente captura] Lista de Container Apps en estado *Running* en el portal de Azure.
 
 Las versiones anteriores publicadas en Render (backend modular), GitHub Pages (web) y GitHub Releases (APK) se mantienen como referencia. No sustituyen el despliegue en Azure que exige el TF1.
