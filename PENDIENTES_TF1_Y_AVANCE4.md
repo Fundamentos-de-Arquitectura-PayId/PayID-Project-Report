@@ -31,7 +31,7 @@ Al corte del **22/11/2026**, el Sprint 4 (programado del 16/11 al 06/12/2026) es
 - [x] **Kanban del Sprint 4 — documentado:** captura `sprint-4-backlog.png` en 5.3.4.8 (estado intermedio; actualizar al cierre).
 - [x] **Refactorización a microservicios — hecha:** PayID-Backend-Microservices (9 servicios + gateway, base por servicio, Kafka); release 1.0.0 en `main` (PR #12, 27/11). Registrada en 5.1.4 y 5.3.4.2.
 - [x] **Diagrama cloud (5.4.1) — actualizado (30/11):** Azure Container Apps según `deploy/azure/main.bicep` (ACR, MySQL Flexible, Event Hubs, Redis, Key Vault, Log Analytics).
-- [ ] **Despliegue cloud (5.4.2) — pendiente:** configurar los secretos OIDC de Azure, ejecutar *Deploy Azure* y adjuntar la URL del gateway y las capturas. Antes de desplegar, cambiar `eventHubsSku` de `Premium` a `Standard` en `main.bicep` para no agotar el crédito.
+- [~] **Despliegue cloud (5.4.2) — parcial (30/11):** infraestructura creada en Azure (`rg-payid`, Central US) con Azure CLI; Kafka y MySQL van como Container Apps porque MySQL Flexible no se puede crear en Azure for Students. Faltan las Container Apps de los servicios, la URL pública del gateway, la prueba de humo y las capturas del portal. Al terminar la evaluación, borrar `rg-payid` para no gastar crédito.
 - [x] **Conclusiones y recomendaciones — redactadas** (cierre parcial; actualizar al terminar microservicios/cloud/video).
 - [x] **To-Be / Impact Map — documentados** en 3.1 y 3.3 (UXPressia: estudiante, padre/apoderado, impact map).
 - [ ] **Video About-The-Team — pendiente:** agregar URL, resumen y secuencia con marcas de tiempo.

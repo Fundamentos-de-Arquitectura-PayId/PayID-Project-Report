@@ -3589,7 +3589,7 @@ Gateway: http://localhost:8080
 Resultado: 10 correctas, 0 con error
 ```
 
-**Pendiente para el cierre TF1:** configurar las credenciales OIDC de Azure en el repositorio, volver a ejecutar *Deploy Azure* y registrar en 5.4.2 la URL pública del gateway, el run exitoso y las capturas del portal de Azure.
+**Estado al cierre TF1:** la infraestructura ya está creada en Azure con Azure CLI y el script `scripts/deploy-azure-cloudshell.sh`, sin usar el workflow OIDC (ver 5.4.2). Faltan las Container Apps de los servicios, la URL pública del gateway y la prueba de humo contra la nube.
 
 **Nueva ejecución integrada (30/11/2026, commit `0f7c115` de `main`).** Salida de `docker compose ps`:
 
@@ -3743,26 +3743,54 @@ flowchart LR
 
 *Nota:* en los sprints anteriores el diseño consideraba Azure Kubernetes Service (AKS). Para el TF1 se eligió Container Apps porque reduce la operación del clúster y el costo para un equipo pequeño, y mantiene el despliegue independiente por servicio. La documentación del repositorio incluye la [alternativa AKS](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/despliegue-azure.md).
 
+*Variante desplegada en el TF1:* por las restricciones de la suscripción Azure for Students, el despliegue real reemplaza Event Hubs por Kafka en una Container App propia y Azure Database for MySQL por MySQL 8.0 en una Container App interna, dentro de una VNet. El detalle está en 5.4.2.
+
 ### 5.4.2. Cloud Architecture Deployment
 
-**Estado verificado al 30/11/2026:**
+**Estado verificado al 30/11/2026 (Azure CLI, suscripción Azure for Students):**
 
 | Ítem | Estado |
 |---|---|
-| Plantilla Bicep de toda la infraestructura | Lista y validada en CI (job `bicep`). |
-| Imágenes Docker de los 10 componentes | Se construyen en CI (job `docker-images`). |
-| Pipeline *Deploy Azure* (OIDC) | Implementado. La última ejecución ([46027024589](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/actions/runs/46027024589)) falló porque faltan las credenciales de Azure en el repositorio. |
-| Recursos creados en Azure y URL pública del gateway | **Pendiente.** |
+| Plantilla Bicep de toda la infraestructura | Lista y validada en CI (job `bicep`). La rama [`feature/azure-kafka-container`](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/feature/azure-kafka-container/deploy/azure/main.bicep) agrega Kafka y MySQL como Container Apps. |
+| Infraestructura en Azure (grupo `rg-payid`, región Central US) | **Desplegada.** El despliegue `payid-infra` terminó en estado *Succeeded* el 30/11/2026 a las 22:25 UTC. |
+| Imágenes en Azure Container Registry (etiqueta `88f0200`) | Subidas: `payid-gateway`, `apache/kafka`, `library/mysql` y 5 servicios (Security, Documents, Payments, Academic y Audit). En curso: Identity, Users, Notifications y Compliance. |
+| Container Apps (Kafka, MySQL, 9 servicios y gateway) y URL pública | **Pendiente.** |
+| Prueba de humo contra la nube | **Pendiente.** |
 
-**Pasos para completar el despliegue** (detallados en [docs/despliegue-azure.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/despliegue-azure.md)):
+**Decisiones por las restricciones de Azure for Students:**
 
-1. Crear el grupo de recursos en la suscripción del equipo (por ejemplo, Azure for Students).
-2. Registrar una aplicación en Microsoft Entra ID con credencial federada (OIDC) para el repositorio y asignarle el rol *Contributor* sobre el grupo de recursos.
-3. Configurar en GitHub los secretos `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `MYSQL_ADMIN_PASSWORD` y `JWT_SECRET`, y las variables `AZURE_RESOURCE_GROUP` y `AZURE_LOCATION`.
-4. Ejecutar el workflow *Deploy Azure* y anotar la salida `gatewayUrl`.
-5. Ejecutar `./scripts/smoke-test.sh https://<gatewayUrl>` contra la nube y guardar la salida.
+- La política de la suscripción solo permite las regiones `canadacentral`, `northcentralus`, `centralus`, `chilecentral` y `southcentralus`.
+- Azure Database for MySQL Flexible Server respondió `ProvisionNotSupportedForRegion` en Central US, Canada Central, South Central US y North Central US. Por eso MySQL 8.0 corre como Container App interna (parámetro `database=container`). Esta base no tiene almacenamiento persistente: los datos se pierden si el contenedor se reinicia. Sirve para la demostración, no para producción.
+- Kafka 3.8.1 (modo KRaft, un nodo) corre como Container App con ingress TCP interno en el puerto 9092, en lugar de Azure Event Hubs (parámetro `messaging=container`).
+- ACR Tasks está bloqueado en la suscripción (`TasksOperationsNotAllowed`). Las imágenes se construyeron en local con `docker compose build` y se subieron con `docker push`.
+- No se usó el workflow OIDC. El despliegue se hizo a mano con Azure CLI y el script [`scripts/deploy-azure-cloudshell.sh`](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/feature/azure-kafka-container/scripts/deploy-azure-cloudshell.sh). Los secretos (contraseña de MySQL y secreto JWT) se generan en local, se guardan en Key Vault y no se versionan.
 
-[Pendiente captura] (1) Run exitoso de *Deploy Azure*; (2) grupo de recursos en el portal de Azure con sus recursos; (3) lista de Container Apps en estado *Running*; (4) Swagger o `/health` respondiendo desde la URL pública; (5) salida de la prueba de humo contra la nube.
+**Recursos creados** (salida de `az resource list -g rg-payid -o table`):
+
+```text
+Nombre                     Tipo                                              Region
+-------------------------  ------------------------------------------------  ---------
+payid-apps-id              Microsoft.ManagedIdentity/userAssignedIdentities  centralus
+payid-env                  Microsoft.App/managedEnvironments                 centralus
+payid-kv-xeqtyy4cl5        Microsoft.KeyVault/vaults                         centralus
+payid-logs-xeqtyy4cl5tc6   Microsoft.OperationalInsights/workspaces          centralus
+payid-redis-xeqtyy4cl5tc6  Microsoft.Cache/Redis                             centralus
+payid-vnet                 Microsoft.Network/virtualNetworks                 centralus
+payidacrxeqtyy4cl5tc6      Microsoft.ContainerRegistry/registries            centralus
+```
+
+**Comandos del despliegue:**
+
+```bash
+export RG=rg-payid LOCATION=centralus DATABASE=container TAG=88f0200
+./scripts/deploy-azure-cloudshell.sh infra   # VNet, ACR, Redis, Key Vault, Log Analytics, entorno de Container Apps
+docker compose build                         # imágenes del gateway y de los 9 servicios
+docker push payidacrxeqtyy4cl5tc6.azurecr.io/payid-<servicio>:88f0200
+./scripts/deploy-azure-cloudshell.sh apps    # Kafka, MySQL, servicios internos y gateway público
+./scripts/deploy-azure-cloudshell.sh smoke   # /health, scripts/smoke-test.sh y estado de las Container Apps
+```
+
+[Pendiente captura] (1) Grupo de recursos `rg-payid` en el portal de Azure; (2) lista de Container Apps en estado *Running*; (3) `/health` y Swagger respondiendo desde la URL pública del gateway; (4) salida de la prueba de humo contra la nube.
 
 Las versiones anteriores publicadas en Render (backend modular), GitHub Pages (web) y GitHub Releases (APK) se mantienen como referencia. No sustituyen el despliegue en Azure que exige el TF1.
 
@@ -4009,7 +4037,7 @@ Semanas y hitos según el cronograma del curso. Estado al 22/11/2026 (semana 13)
 | Capítulo V: 5.3.3 Sprint 3 y Kanban Board | S12 | Avance 4 / TB4 | Parcial (backlog, pruebas y Kanban pendientes) |
 | Práctica calificada (PC) | S13 | PC | Según cronograma (no forma parte del informe) |
 | Capítulo V: 5.3.4 Sprint 4 y Kanban Board | S15 | TF1 | Parcial (desarrollo, pruebas, documentación OpenAPI y colaboración documentados; faltan capturas y el Kanban final) |
-| Capítulo V: 5.4 Microservices Deployment | S15 | TF1 | Parcial (diagrama Azure Container Apps e infraestructura Bicep listos; falta el despliegue real en Azure) |
+| Capítulo V: 5.4 Microservices Deployment | S15 | TF1 | Parcial (infraestructura creada en Azure en `rg-payid`; faltan las Container Apps de los servicios, la URL pública y la prueba de humo) |
 | Informe del trabajo final y DD | S15 | TF1 + DD | Parcial (versión 3.0) |
 | Examen EB1 | S16 | EB1 | Según cronograma (no forma parte del informe) |
 
