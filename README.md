@@ -3790,7 +3790,19 @@ docker push payidacrxeqtyy4cl5tc6.azurecr.io/payid-<servicio>:88f0200
 ./scripts/deploy-azure-cloudshell.sh smoke   # /health, scripts/smoke-test.sh y estado de las Container Apps
 ```
 
-[Pendiente captura] (1) Grupo de recursos `rg-payid` en el portal de Azure; (2) lista de Container Apps en estado *Running*; (3) `/health` y Swagger respondiendo desde la URL pública del gateway; (4) salida de la prueba de humo contra la nube.
+**Captura del portal de Azure: grupo de recursos `rg-payid`.**
+
+![Grupo de recursos rg-payid en el portal de Azure](assets/report/cap-5/tf1-azure-rg.png)
+
+*Figura: grupo de recursos `rg-payid` en la suscripción Azure for Students (Central US). Se ven los 7 recursos de la infraestructura (identidad administrada, entorno de Container Apps, Key Vault, Log Analytics, Redis, VNet y Container Registry) y la implementación en estado "Realizado correctamente".*
+
+**Captura del portal de Azure: entorno de Container Apps `payid-env`.**
+
+![Entorno de Container Apps payid-env en el portal de Azure](assets/report/cap-5/tf1-azure-env.png)
+
+*Figura: entorno `payid-env` en estado "Correcto", con perfiles de carga de trabajo, integrado a la VNet `payid-vnet` (subred `container-apps`). Al momento de la captura tiene 0 aplicaciones porque las Container Apps de los servicios aún no se habían desplegado.*
+
+[Pendiente captura] (1) Lista de Container Apps en estado *Running*; (2) `/health` y Swagger respondiendo desde la URL pública del gateway; (3) salida de la prueba de humo contra la nube.
 
 Las versiones anteriores publicadas en Render (backend modular), GitHub Pages (web) y GitHub Releases (APK) se mantienen como referencia. No sustituyen el despliegue en Azure que exige el TF1.
 
