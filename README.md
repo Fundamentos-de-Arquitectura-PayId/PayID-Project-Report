@@ -4002,7 +4002,11 @@ api-gateway            Running   api-gateway.kindbeach-fcf1d02a.centralus.azurec
 
 *Swagger:* cada microservicio publica Swagger UI, pero en Azure los 9 servicios tienen ingress interno y el gateway no enruta `/swagger`, así que no es accesible desde la URL pública. La documentación OpenAPI de cada servicio está en 5.3.4.5.
 
-[Pendiente captura] Lista de Container Apps en estado *Running* en el portal de Azure.
+**Captura del portal de Azure: grupo de recursos `rg-payid` con las Container Apps desplegadas.**
+
+![Grupo de recursos rg-payid con las Container Apps desplegadas](assets/report/cap-5/tf1-azure-containerapps.png)
+
+*Figura: grupo de recursos `rg-payid` después del despliegue, con 19 recursos y 2 implementaciones en estado "Realizado correctamente". Las Container Apps (tipo "Aplicación contenedora") incluyen `api-gateway`, `kafka`, `mysql` y los microservicios; la lista continúa con `payments-service`, `security-service` y `users-service`. El estado* Running *de las 12 apps se ve en la salida de la prueba de humo.*
 
 Las versiones anteriores publicadas en Render (backend modular), GitHub Pages (web) y GitHub Releases (APK) se mantienen como referencia. No sustituyen el despliegue en Azure que exige el TF1.
 
@@ -4249,7 +4253,7 @@ Semanas y hitos según el cronograma del curso. Estado al 22/11/2026 (semana 13)
 | Capítulo V: 5.3.3 Sprint 3 y Kanban Board | S12 | Avance 4 / TB4 | Parcial (backlog, pruebas y Kanban pendientes) |
 | Práctica calificada (PC) | S13 | PC | Según cronograma (no forma parte del informe) |
 | Capítulo V: 5.3.4 Sprint 4 y Kanban Board | S15 | TF1 | Parcial (desarrollo, pruebas, documentación OpenAPI y colaboración documentados; faltan capturas y el Kanban final) |
-| Capítulo V: 5.4 Microservices Deployment | S15 | TF1 | Cumplido (12 Container Apps en Azure, URL pública del gateway y prueba de humo 10/10; falta la captura de Container Apps del portal) |
+| Capítulo V: 5.4 Microservices Deployment | S15 | TF1 | Cumplido (12 Container Apps en Azure, URL pública del gateway y prueba de humo 10/10) |
 | Informe del trabajo final y DD | S15 | TF1 + DD | Parcial (versión 3.0) |
 | Examen EB1 | S16 | EB1 | Según cronograma (no forma parte del informe) |
 

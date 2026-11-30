@@ -1522,6 +1522,10 @@ api-gateway            Running   api-gateway.kindbeach-fcf1d02a.centralus.azurec
 
 *Swagger:* cada microservicio publica Swagger UI, pero en Azure los 9 servicios tienen ingress interno y el gateway no enruta `/swagger`, así que no es accesible desde la URL pública. La documentación OpenAPI de cada servicio está en 5.3.4.5.
 
-[Pendiente captura] Lista de Container Apps en estado *Running* en el portal de Azure.
+**Captura del portal de Azure: grupo de recursos `rg-payid` con las Container Apps desplegadas.**
+
+![Grupo de recursos rg-payid con las Container Apps desplegadas](../../assets/report/cap-5/tf1-azure-containerapps.png)
+
+*Figura: grupo de recursos `rg-payid` después del despliegue, con 19 recursos y 2 implementaciones en estado "Realizado correctamente". Las Container Apps (tipo "Aplicación contenedora") incluyen `api-gateway`, `kafka`, `mysql` y los microservicios; la lista continúa con `payments-service`, `security-service` y `users-service`. El estado* Running *de las 12 apps se ve en la salida de la prueba de humo.*
 
 Las versiones anteriores publicadas en Render (backend modular), GitHub Pages (web) y GitHub Releases (APK) se mantienen como referencia. No sustituyen el despliegue en Azure que exige el TF1.
