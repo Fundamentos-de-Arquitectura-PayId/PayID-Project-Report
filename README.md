@@ -2202,7 +2202,9 @@ En la cuarta iteración se definió el Architectural Design Backlog enfocado en 
 | Architectural Concern | ARC-05 | Proteger contraseñas, claves de cifrado y credenciales mediante un gestor de secretos. |
 | Architectural Concern | ARC-06 | Registrar en auditoría las operaciones críticas sin guardar información sensible innecesaria. |
 
-[Insertar captura de las tarjetas del Architectural Design Backlog 4 (Trello o Miro)]
+**Evidencia visual del backlog.** La siguiente vista consolida las tarjetas definidas para la Iteration 4 a partir del Architectural Design Backlog documentado en esta sección. No corresponde a una captura de Trello o Miro.
+
+![Vista consolidada del Architectural Design Backlog 4](assets/report/cap-4/add-iteration-4-backlog.png)
 
 <a id="add4-goal"></a>
 #### 4.3.4.2. Establish Iteration Goal by Selecting Drivers
@@ -2352,7 +2354,9 @@ En la quinta iteración se definió el Architectural Design Backlog enfocado en 
 | Architectural Concern | ARC-04 | Manejar fallas del proveedor de notificaciones y de las entidades emisoras. |
 | Architectural Concern | ARC-08 | Contar con monitoreo y registros centralizados. |
 
-[Insertar captura de las tarjetas del Architectural Design Backlog 5 (Trello o Miro)]
+**Evidencia visual del backlog.** La siguiente vista consolida las tarjetas definidas para la Iteration 5 a partir del Architectural Design Backlog documentado en esta sección. No corresponde a una captura de Trello o Miro.
+
+![Vista consolidada del Architectural Design Backlog 5](assets/report/cap-4/add-iteration-5-backlog.png)
 
 <a id="add5-goal"></a>
 #### 4.3.5.2. Establish Iteration Goal by Selecting Drivers
