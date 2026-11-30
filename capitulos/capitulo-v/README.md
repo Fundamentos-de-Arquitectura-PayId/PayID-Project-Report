@@ -427,7 +427,13 @@ Resumen de resultados de la suite de pruebas del Sprint 2:
 
 Nota de consolidación: se conservan los resultados de pruebas reportados en el PDF del equipo. Adjuntar el reporte de ejecución de dotnet test, los resultados de integración y la evidencia de aceptación para respaldar los totales indicados.
 
-[Pendiente] Insertar captura de la terminal con el resultado de "dotnet test".
+Ejecución real de la suite de `PayID-Backend` (`tests/PayId.Tests`) sobre el commit `e4edd5c` de `main`, el 30/11/2026:
+
+```
+Correctas! - Con error:     0, Superado:    17, Omitido:     0, Total:    17, Duración: 11 s - PayId.Tests.dll (net9.0)
+```
+
+*Nota:* la suite que existe en el repositorio tiene **17 pruebas**. Los totales de la tabla anterior vienen del PDF de avance del equipo y no se pudieron reproducir con el código versionado. En el Sprint 4 la cobertura se amplió a 146 pruebas en el backend de microservicios (5.3.4.3).
 
 <a id="sprint2-execution"></a>
 #### 5.3.2.4. Execution Evidence for Sprint Review
@@ -683,7 +689,7 @@ Fuente: historial de Git de los repositorios de la organización (git log --all)
 <a id="sprint3-testing"></a>
 #### 5.3.3.3. Testing Suite Evidence for Sprint Review
 
-En el Sprint 3 no se registraron commits que agreguen o modifiquen pruebas en los repositorios de la organización. [Pendiente] Pruebas unitarias y BDD de los módulos de documentos, pagos, billetera y notificaciones.
+En el Sprint 3 no se registraron commits que agreguen o modifiquen pruebas en los repositorios de la organización. Las pruebas unitarias y BDD de los módulos de documentos, pagos, billetera y notificaciones se implementaron en el Sprint 4, dentro de cada microservicio (ver 5.3.4.3: `US3_RegistroDni.feature`, `US4_US9_US11_Documentos.feature`, `US5_RecargaTransporte.feature`, `US6_US7_DeudasHistorial.feature`, `US19_Billetera.feature` y `US10_US21_Notificaciones.feature`).
 
 <a id="sprint3-execution"></a>
 #### 5.3.3.4. Execution Evidence for Sprint Review
@@ -696,7 +702,19 @@ Funcionalidades publicadas durante el Sprint 3 (verificables en los repositorios
 | Aplicación web (GitHub Pages) | Workflow de despliegue (6b88793) y correcciones de rutas e idiomas (02/11/2026) | https://fundamentos-de-arquitectura-payid.github.io/PayID-Frontend-Web-Application/ |
 | Aplicación móvil (APK) | Workflow de GitHub Actions y release v1.0.0 (5662ef3, 3aac085, 42a6ddb) | https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Mobile-App/releases/tag/v1.0.0 |
 
-[Pendiente] Capturas de las funcionalidades en ejecución.
+Estado de los productos publicados en el Sprint 3, consultado el 23/11/2026:
+
+**Backend — Swagger UI en Render**
+
+![Swagger UI del backend PayID en Render](../../assets/report/cap-5/sprint-4-backend-swagger.jpg)
+
+**Aplicación web — GitHub Pages**
+
+![Pantalla de inicio de sesión de la aplicación web PayID](../../assets/report/cap-5/sprint-4-web-app.jpg)
+
+**Aplicación móvil — release v1.0.0 del APK**
+
+![Release v1.0.0 de PayID Mobile en GitHub](../../assets/report/cap-5/sprint-4-mobile-release.jpg)
 
 <a id="sprint3-api-docs"></a>
 #### 5.3.3.5. Microservices Documentation Evidence for Sprint Review
@@ -722,7 +740,7 @@ Documentación OpenAPI: https://payid-backend-n573.onrender.com/swagger/index.ht
 | Aplicación web (Vue + Vite) | GitHub Pages | Workflow .github/workflows/deploy.yml | 6b88793 (02/11/2026) |
 | Aplicación móvil (Flutter) | GitHub Releases | Workflow .github/workflows/build-apk.yml; release v1.0.0 | 5662ef3, 3aac085, 42a6ddb (07/11/2026) |
 
-Render es una plataforma PaaS y no reemplaza el despliegue en AWS, Microsoft Azure o Google Cloud que exige el TF1 (ver sección 5.4). [Pendiente] Capturas de los despliegues.
+Render es una plataforma PaaS y no reemplaza el despliegue en AWS, Microsoft Azure o Google Cloud que exige el TF1 (ver sección 5.4). Las capturas de los tres despliegues (Swagger en Render, web en GitHub Pages y APK en GitHub Releases) se presentan en 5.3.3.4.
 
 <a id="sprint3-collaboration"></a>
 #### 5.3.3.7. Team Collaboration Insights during Sprint
@@ -883,7 +901,21 @@ Para ejecutar la suite en local, Docker debe estar encendido, porque las pruebas
 dotnet test PayID.sln
 ```
 
-[Pendiente captura] Captura de la terminal con el resultado de `dotnet test` y captura del run de GitHub Actions con el job `build-test` en verde.
+**Ejecución local de la suite (30/11/2026, Windows 11 con Docker 29.9.2, commit `0f7c115` de `main`):** salida real de `dotnet test PayID.sln`:
+
+```
+Correctas! - Con error:     0, Superado:     7, Omitido:     0, Total:     7, Duración: 59 s - PayId.Audit.Tests.dll (net9.0)
+Correctas! - Con error:     0, Superado:     8, Omitido:     0, Total:     8, Duración: 1 m 1 s - PayId.Compliance.Tests.dll (net9.0)
+Correctas! - Con error:     0, Superado:     7, Omitido:     0, Total:     7, Duración: 1 m - PayId.Academic.Tests.dll (net9.0)
+Correctas! - Con error:     0, Superado:     9, Omitido:     0, Total:     9, Duración: 1 m 1 s - PayId.Security.Tests.dll (net9.0)
+Correctas! - Con error:     0, Superado:    19, Omitido:     0, Total:    19, Duración: 1 m 2 s - PayId.Users.Tests.dll (net9.0)
+Correctas! - Con error:     0, Superado:    22, Omitido:     0, Total:    22, Duración: 1 m 3 s - PayId.Documents.Tests.dll (net9.0)
+Correctas! - Con error:     0, Superado:    10, Omitido:     0, Total:    10, Duración: 1 m 2 s - PayId.Notifications.Tests.dll (net9.0)
+Correctas! - Con error:     0, Superado:    28, Omitido:     0, Total:    28, Duración: 1 m 5 s - PayId.Payments.Tests.dll (net9.0)
+Correctas! - Con error:     0, Superado:    36, Omitido:     0, Total:    36, Duración: 1 m 11 s - PayId.Identity.Tests.dll (net9.0)
+```
+
+La ejecución local coincide con la de GitHub Actions: **146 pruebas correctas y 0 con error**. El detalle por prueba está en el artefacto `test-results` del [run de CI](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/actions/runs/46027024623).
 
 **Escenarios BDD (archivos .feature) por microservicio:**
 
@@ -1005,7 +1037,43 @@ Se documentan **46 operaciones REST** en 9 microservicios:
 
 Con `docker compose up`, el Swagger UI de cada servicio está disponible en su contenedor y el gateway responde en `http://localhost:8080`. Las URL públicas se registrarán en 5.4.2 cuando se complete el despliegue en Azure.
 
-[Pendiente captura] Swagger UI de al menos tres microservicios (Identity, Documents y Payments) ejecutándose a través de `docker compose`.
+**Swagger UI de los 9 microservicios en ejecución** (capturas tomadas el 30/11/2026 con `docker compose up`):
+
+**Identity** (`http://localhost:5101/swagger`)
+
+![Swagger UI del microservicio Identity](../../assets/report/cap-5/tf1-swagger-identity.png)
+
+**Users** (`http://localhost:5102/swagger`)
+
+![Swagger UI del microservicio Users](../../assets/report/cap-5/tf1-swagger-users.png)
+
+**Security** (`http://localhost:5103/swagger`)
+
+![Swagger UI del microservicio Security](../../assets/report/cap-5/tf1-swagger-security.png)
+
+**Documents** (`http://localhost:5104/swagger`)
+
+![Swagger UI del microservicio Documents](../../assets/report/cap-5/tf1-swagger-documents.png)
+
+**Payments** (`http://localhost:5105/swagger`)
+
+![Swagger UI del microservicio Payments](../../assets/report/cap-5/tf1-swagger-payments.png)
+
+**Notifications** (`http://localhost:5106/swagger`)
+
+![Swagger UI del microservicio Notifications](../../assets/report/cap-5/tf1-swagger-notifications.png)
+
+**Compliance** (`http://localhost:5107/swagger`)
+
+![Swagger UI del microservicio Compliance](../../assets/report/cap-5/tf1-swagger-compliance.png)
+
+**Academic** (`http://localhost:5108/swagger`)
+
+![Swagger UI del microservicio Academic](../../assets/report/cap-5/tf1-swagger-academic.png)
+
+**Audit** (`http://localhost:5109/swagger`)
+
+![Swagger UI del microservicio Audit](../../assets/report/cap-5/tf1-swagger-audit.png)
 
 **Backend modular previo (Render, Sprint 3) — referencia histórica**
 
@@ -1099,7 +1167,56 @@ Resultado: 10 correctas, 0 con error
 
 **Pendiente para el cierre TF1:** configurar las credenciales OIDC de Azure en el repositorio, volver a ejecutar *Deploy Azure* y registrar en 5.4.2 la URL pública del gateway, el run exitoso y las capturas del portal de Azure.
 
-[Pendiente captura] Run de GitHub Actions `CI` en verde (jobs `build-test`, `docker-images` y `bicep`), `docker compose ps` con los 14 contenedores y la salida de `smoke-test.sh`.
+**Nueva ejecución integrada (30/11/2026, commit `0f7c115` de `main`).** Salida de `docker compose ps`:
+
+```
+SERVICE                 STATE     STATUS
+academic-service        running   Up 32 seconds
+api-gateway             running   Up 28 seconds
+audit-service           running   Up 28 seconds
+compliance-service      running   Up 31 seconds
+documents-service       running   Up 29 seconds
+identity-service        running   Up 31 seconds
+jaeger                  running   Up 38 seconds
+kafka                   running   Up 39 seconds
+mysql                   running   Up 38 seconds (healthy)
+notifications-service   running   Up 30 seconds
+payments-service        running   Up 30 seconds
+redis                   running   Up 38 seconds
+security-service        running   Up 30 seconds
+users-service           running   Up 29 seconds
+```
+
+Salida de `./scripts/smoke-test.sh http://localhost:8080`:
+
+```
+Gateway: http://localhost:8080
+  OK   GET /health (200)
+Identidad
+  OK   POST /api/v1/users (201)
+  OK   POST /api/v1/auth/login (token emitido) (yes)
+Eventos UserRegistered por Kafka
+  OK   Usuarios crea el perfil (200)
+Compliance
+  OK   GET /api/v1/compliance/consents (200)
+Pagos (recarga idempotente)
+  OK   POST /api/v1/payments/top-ups (201)
+  OK   POST top-ups repetido (idempotente) (200)
+Notificaciones y Auditoría (eventos PaymentCompleted por Kafka)
+  OK   Notificaciones registra el pago (True)
+  OK   Auditoría registra UserRegistered (1)
+  OK   Auditoría registra PaymentCompleted (1)
+
+Resultado: 10 correctas, 0 con error
+```
+
+API Gateway respondiendo `/health`:
+
+![Respuesta Healthy del endpoint /health del API Gateway](../../assets/report/cap-5/tf1-gateway-health.png)
+
+Traza distribuida en Jaeger (OpenTelemetry): una petición `POST /api/v1/users` entra por `payid-gateway` y llega a `payid-identity`.
+
+![Traza en Jaeger de una petición que atraviesa el gateway y el microservicio Identity](../../assets/report/cap-5/tf1-jaeger.png)
 
 <a id="sprint4-collaboration"></a>
 #### 5.3.4.7. Team Collaboration Insights during Sprint
@@ -1115,7 +1232,22 @@ El corte es del 30/11/2026 y cubre el periodo del Sprint 4 desde el 16/11/2026. 
 
 Los repositorios PayID-Backend, PayID-Frontend-Web-Application, PayID-Mobile-App, PayID-Landing-Page y StructurizrCodePayID no registran commits durante el Sprint 4.
 
-[Pendiente captura] *Insights → Contributors* de PayID-Backend-Microservices y PayID-Project-Report, y la lista de Pull Requests cerrados del repositorio de microservicios.
+Pull Requests del repositorio de microservicios (datos de la API de GitHub, 30/11/2026):
+
+| PR | Título | Rama | Commits | Merge |
+|---|---|---|---|---|
+| [#1](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/1) | chore: base de la solución, building blocks y API Gateway | `feature/setup-solution` → `develop` | 2 | 22/11/2026 |
+| [#2](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/2) | feat(identity): microservicio de Identidad (US1, US3, US16, US22) | `feature/us1-us3-us16-us22-identidad` → `develop` | 8 | 22/11/2026 |
+| [#3](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/3) | feat(documents): microservicio de Documentos (US3, US4, US9, US11, US17) | `feature/us17-us3-us4-us9-us11-documentos` → `develop` | 3 | 22/11/2026 |
+| [#4](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/4) | feat(users): microservicio de Usuarios (US2, perfil y PIN) | `feature/us2-sprint2-usuarios` → `develop` | 3 | 22/11/2026 |
+| [#5](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/5) | feat(security): microservicio de Seguridad (dispositivos e incidentes) | `feature/sprint2-seguridad-dispositivos` → `develop` | 2 | 22/11/2026 |
+| [#6](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/6) | feat(payments): microservicio de Pagos y Billetera (US5, US6, US7, US19) | `feature/us5-us6-us7-us19-pagos-billetera` → `develop` | 5 | 22/11/2026 |
+| [#7](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/7) | feat(notifications): microservicio de Notificaciones (US9, US10, US21) | `feature/us10-us21-notificaciones` → `develop` | 2 | 22/11/2026 |
+| [#8](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/8) | feat(compliance): consentimientos de datos personales | `feature/compliance-consentimientos` → `develop` | 2 | 22/11/2026 |
+| [#9](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/9) | feat(academic): credenciales académicas con SUNEDU simulado | `feature/academico-credenciales-sunedu` → `develop` | 2 | 22/11/2026 |
+| [#10](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/10) | feat(audit): registro inmutable de eventos | `feature/auditoria-registro-eventos` → `develop` | 2 | 22/11/2026 |
+| [#11](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/11) | feat(deploy): Azure Container Apps, OpenAPI, ADD y evidencias | `feature/despliegue-azure-docs` → `develop` | 8 | 22/11/2026 |
+| [#12](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/12) | release: 1.0.0 | `release/1.0.0` → `main` | 50 | 27/11/2026 |
 
 <a id="sprint4-kanban"></a>
 #### 5.3.4.8. Kanban Board

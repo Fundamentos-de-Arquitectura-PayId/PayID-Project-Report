@@ -23,9 +23,9 @@ Al corte del **22/11/2026**, el Sprint 4 (programado del 16/11 al 06/12/2026) es
 
 - [x] **Sprint Backlog 4 — completo:** 23 tarjetas T4-01…T4-23 con responsables y estimaciones (leídas de Trello 30/11/2026).
 - [x] **Evidencia de desarrollo — documentada (30/11):** 5.3.4.2 con los PR #1–#12 y 39 commits de PayID-Backend-Microservices.
-- [~] **Pruebas del producto — documentadas (30/11):** 5.3.4.3 con 146/146 pruebas en CI, 16 .feature y 56 escenarios. Falta la captura de `dotnet test` (requiere Docker encendido) y del run de CI.
-- [~] **Evidencia de ejecución — parcial:** prueba de humo de docker compose (10/10) en 5.3.4.6. Faltan capturas de `docker compose ps`, Swagger por servicio y la app web/móvil contra el gateway.
-- [x] **Documentación de microservicios — documentada (30/11):** 46 operaciones OpenAPI de 9 microservicios en 5.3.4.5; Render se conserva como referencia histórica. Falta la captura de Swagger UI por servicio.
+- [x] **Pruebas del producto — documentadas (30/11):** 5.3.4.3 con 146/146 pruebas en CI, 16 .feature y 56 escenarios. Ejecución local real del 30/11 (146/146) incluida.
+- [x] **Evidencia de ejecución — documentada (30/11):** `docker compose ps` (14 contenedores), prueba de humo 10/10, Swagger de los 9 servicios, `/health` del gateway y traza en Jaeger. Opcional: la app web/móvil apuntando al gateway.
+- [x] **Documentación de microservicios — documentada (30/11):** 46 operaciones OpenAPI de 9 microservicios en 5.3.4.5; Render se conserva como referencia histórica. Incluye capturas de Swagger UI de los 9 servicios.
 - [~] **Evidencia de despliegue — parcial:** CI (build, imágenes Docker, Bicep) y ejecución local documentados en 5.3.4.6. El run *Deploy Azure* falló por falta de credenciales OIDC.
 - [~] **Colaboración del equipo — datos reales en 5.3.4.7:** Diego 0, Dhilsen 13, Giussepe 58, Raul 2 commits en el sprint. Falta la captura de Insights y que todos aporten al repo de microservicios.
 - [x] **Kanban del Sprint 4 — documentado:** captura `sprint-4-backlog.png` en 5.3.4.8 (estado intermedio; actualizar al cierre).
