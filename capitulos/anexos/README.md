@@ -155,8 +155,8 @@ Semanas y hitos según el cronograma del curso. Estado al 22/11/2026 (semana 13)
 | Capítulo V: 5.3.2 Sprint 2 y Kanban Board | S10 | Avance 3 / TB3 | Parcial (capturas pendientes) |
 | Capítulo V: 5.3.3 Sprint 3 y Kanban Board | S12 | Avance 4 / TB4 | Parcial (backlog, pruebas y Kanban pendientes) |
 | Práctica calificada (PC) | S13 | PC | Según cronograma (no forma parte del informe) |
-| Capítulo V: 5.3.4 Sprint 4 y Kanban Board | S15 | TF1 | Pendiente |
-| Capítulo V: 5.4 Microservices Deployment | S15 | TF1 | Pendiente |
+| Capítulo V: 5.3.4 Sprint 4 y Kanban Board | S15 | TF1 | Parcial (desarrollo, pruebas, documentación OpenAPI y colaboración documentados; faltan capturas y el Kanban final) |
+| Capítulo V: 5.4 Microservices Deployment | S15 | TF1 | Parcial (diagrama Azure Container Apps e infraestructura Bicep listos; falta el despliegue real en Azure) |
 | Informe del trabajo final y DD | S15 | TF1 + DD | Parcial (versión 3.0) |
 | Examen EB1 | S16 | EB1 | Según cronograma (no forma parte del informe) |
 

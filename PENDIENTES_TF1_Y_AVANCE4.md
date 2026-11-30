@@ -22,16 +22,16 @@ Lista de tareas que el informe o su matriz de rúbrica marcan como **parciales o
 Al corte del **22/11/2026**, el Sprint 4 (programado del 16/11 al 06/12/2026) estaba en curso. El informe marcaba los siguientes puntos como pendientes:
 
 - [x] **Sprint Backlog 4 — completo:** 23 tarjetas T4-01…T4-23 con responsables y estimaciones (leídas de Trello 30/11/2026).
-- [ ] **Evidencia de desarrollo — pendiente:** documentar las funcionalidades completadas durante el Sprint 4 y enlazar sus cambios.
-- [ ] **Pruebas del producto — pendiente:** completar pruebas unitarias y BDD para el alcance final y adjuntar sus resultados.
-- [ ] **Evidencia de ejecución — pendiente:** agregar capturas de las funcionalidades finales en funcionamiento.
-- [x] **Documentación de microservicios — avanzado:** Swagger en Render documentado en 5.3.4.5 (6 capturas + tabla endpoint–US). Falta separación física por microservicio.
-- [ ] **Evidencia de despliegue — pendiente:** agregar capturas y enlaces verificables de la versión final desplegada.
-- [ ] **Colaboración del equipo — pendiente:** registrar contribuciones y participación de cada integrante.
+- [x] **Evidencia de desarrollo — documentada (30/11):** 5.3.4.2 con los PR #1–#12 y 39 commits de PayID-Backend-Microservices.
+- [~] **Pruebas del producto — documentadas (30/11):** 5.3.4.3 con 146/146 pruebas en CI, 16 .feature y 56 escenarios. Falta la captura de `dotnet test` (requiere Docker encendido) y del run de CI.
+- [~] **Evidencia de ejecución — parcial:** prueba de humo de docker compose (10/10) en 5.3.4.6. Faltan capturas de `docker compose ps`, Swagger por servicio y la app web/móvil contra el gateway.
+- [x] **Documentación de microservicios — documentada (30/11):** 46 operaciones OpenAPI de 9 microservicios en 5.3.4.5; Render se conserva como referencia histórica. Falta la captura de Swagger UI por servicio.
+- [~] **Evidencia de despliegue — parcial:** CI (build, imágenes Docker, Bicep) y ejecución local documentados en 5.3.4.6. El run *Deploy Azure* falló por falta de credenciales OIDC.
+- [~] **Colaboración del equipo — datos reales en 5.3.4.7:** Diego 0, Dhilsen 13, Giussepe 58, Raul 2 commits en el sprint. Falta la captura de Insights y que todos aporten al repo de microservicios.
 - [x] **Kanban del Sprint 4 — documentado:** captura `sprint-4-backlog.png` en 5.3.4.8 (estado intermedio; actualizar al cierre).
-- [ ] **Refactorización a microservicios — pendiente:** la rúbrica TF1 exige completar la separación del backend; el informe señala que no había evidencia de microservicios. Confirmar el estado y adjuntar evidencia técnica.
-- [x] **Diagrama cloud (5.4.1) — documentado:** diagrama Mermaid Azure (AKS, ACR, Key Vault, MySQL) + tabla de servicios. Falta captura del despliegue real.
-- [ ] **Despliegue cloud (5.4.2) — pendiente:** desplegar usando AWS, Azure o Google Cloud y adjuntar evidencia verificable. El informe indica que Render, GitHub Pages y el APK no cubren por sí solos este requisito.
+- [x] **Refactorización a microservicios — hecha:** PayID-Backend-Microservices (9 servicios + gateway, base por servicio, Kafka); release 1.0.0 en `main` (PR #12, 27/11). Registrada en 5.1.4 y 5.3.4.2.
+- [x] **Diagrama cloud (5.4.1) — actualizado (30/11):** Azure Container Apps según `deploy/azure/main.bicep` (ACR, MySQL Flexible, Event Hubs, Redis, Key Vault, Log Analytics).
+- [ ] **Despliegue cloud (5.4.2) — pendiente:** configurar los secretos OIDC de Azure, ejecutar *Deploy Azure* y adjuntar la URL del gateway y las capturas. Antes de desplegar, cambiar `eventHubsSku` de `Premium` a `Standard` en `main.bicep` para no agotar el crédito.
 - [x] **Conclusiones y recomendaciones — redactadas** (cierre parcial; actualizar al terminar microservicios/cloud/video).
 - [x] **To-Be / Impact Map — documentados** en 3.1 y 3.3 (UXPressia: estudiante, padre/apoderado, impact map).
 - [ ] **Video About-The-Team — pendiente:** agregar URL, resumen y secuencia con marcas de tiempo.
@@ -50,7 +50,7 @@ Estos puntos no corresponden al Sprint 3 o 4, pero la matriz del informe tambié
 - [~] **Sprint Backlog 1 — parcial:** completar estimaciones y responsables, y agregar la captura del tablero.
 - [~] **Sprint 1 — parcial:** agregar resultados de `dotnet test`, capturas de ejecución, captura de Swagger, evidencia de despliegue y captura del Kanban.
 - [~] **Sprint 2 — parcial:** agregar capturas de pruebas, Postman y pantallas de la app/web, Swagger, pipeline, AKS, APK, contribuciones del equipo y Kanban con las 18 tarjetas T2-01 a T2-18.
-- [ ] **Refactorización de TP1/TB3 — pendiente:** completar la evidencia de separación del backend en microservicios y, cuando corresponda, los diagramas de base de datos por servicio; la matriz indica que no encontró esa separación en esos hitos.
+- [~] **Refactorización de TP1/TB3 — parcial:** la separación ya existe (ver 5.1.4); faltan los diagramas de base de datos por microservicio en 4.1.5.
 - [~] **Comunicación oral de hitos — parcial:** registrar la participación en las exposiciones de acuerdo con la rúbrica.
 - [~] **Anexos de desempeño — parcial:** completar sección, responsabilidades, evidencias y evaluaciones de TB1, TP1 y TF1 con información confirmada por el equipo y el coordinador.
 - [~] **Referencias — parcial:** revisar que todas las citas del informe tengan su referencia completa y formato uniforme.
@@ -65,3 +65,7 @@ Estos puntos no corresponden al Sprint 3 o 4, pero la matriz del informe tambié
 6. Completar conclusiones, video y anexos de desempeño.
 
 > La lista refleja el estado que se pudo comprobar en el informe y sus anexos al 22/11/2026. Actualicen un punto cuando lo hayan completado o añadido evidencia verificable.
+
+## Seguridad del repositorio (30/11/2026)
+
+- [ ] **Malware en `.vscode/`:** `.vscode/ini` y `.vscode/ink` son JavaScript ofuscado que `.vscode/tasks.json` ejecuta con `runOn: folderOpen` y `task.allowAutomaticTasks: true` (terminal oculta) al abrir la carpeta en VS Code. Está presente en PayID-Project-Report, PayID-Backend, PayID-Mobile-App, PayID-Landing-Page y KapakID-Project-Report. Hay que eliminarlo en todos los repositorios y cada integrante debe revisar su equipo.

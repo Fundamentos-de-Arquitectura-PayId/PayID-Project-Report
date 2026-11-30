@@ -2279,11 +2279,11 @@ Relación entre historias de usuario y pruebas:
 
 | US | Escenario de aceptación | Tipo de prueba | Estado |
 |---|---|---|---|
-| US3 | Registro y validación con RENIEC; validación pendiente | Integración y aceptación | Pendiente: no hay pruebas del módulo de documentos en PayID-Backend. |
+| US3 | Registro y validación con RENIEC; validación pendiente | Integración y aceptación | Implementado en el microservicio Documents: [US3_RegistroDni.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Documents/PayId.Documents.Tests/Features/US3_RegistroDni.feature) e Identity: [US3_ValidacionReniec.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Identity/PayId.Identity.Tests/Features/US3_ValidacionReniec.feature). Ejecutado en CI (ver 5.3.4.3). |
 | US22 | Inicio de sesión exitoso, credenciales incorrectas y bloqueo | Unitaria y aceptación | Implementado: UserLockoutTests.cs, LoginUserQueryHandlerTests.cs y US22_InicioSesion.feature (72df77c). Resultado de ejecución pendiente de captura. |
-| US5 | Recarga individual exitosa y datos inválidos | Integración y aceptación | Pendiente: no hay pruebas de recarga en PayID-Backend. |
+| US5 | Recarga individual exitosa y datos inválidos | Integración y aceptación | Implementado en el microservicio Payments: [US5_RecargaTransporte.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Payments/PayId.Payments.Tests/Features/US5_RecargaTransporte.feature). Ejecutado en CI (ver 5.3.4.3). |
 | US16 | Credenciales válidas e inválidas (HTTP 401) | Integración | Implementado: US16_Autenticacion.feature con AuthStepDefinitions.cs y PayIdApiFactory.cs (72df77c). Resultado de ejecución pendiente de captura. |
-| US17 | Registro y consulta mediante API | Integración | Pendiente: no hay pruebas en PayID-Backend. |
+| US17 | Registro y consulta mediante API | Integración | Implementado en el microservicio Documents: [US17_ApiDocumentos.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Documents/PayId.Documents.Tests/Features/US17_ApiDocumentos.feature). Ejecutado en CI (ver 5.3.4.3). |
 
 Además, US01_Registro.feature y RegisterUserValidatorTests.cs cubren el registro de usuario (US1). La carpeta tests/PayId.Tests no incluye pruebas con Testcontainers.
 
@@ -2335,6 +2335,10 @@ En esta sección se registran las refactorizaciones realizadas durante el desarr
 |---|---|---|---|---|
 | 1 | PayID-Backend: módulo Authentication | Contexto de datos con el nombre heredado FinTrackDbContext y validaciones de registro dentro del handler. | Renombrado a PayIdDbContext con PayIdDbContextFactory; validación separada en RegisterUserValidator; abstracción IClock para el bloqueo por intentos (inyección de dependencias). | 72df77c (05/10/2026) |
 | 2 | PayID-Backend: configuración | Swagger disponible solo en Development y sin configuración de despliegue. | Configuración por entorno en Program.cs, render.yaml y Dockerfile ajustado; Swagger expuesto en el entorno desplegado. | 662d5e3 (03/11/2026) |
+| 3 | PayID-Backend (monolito modular) → PayID-Backend-Microservices | Un solo proceso y una sola base de datos para todos los módulos; no se podían desplegar ni escalar los módulos por separado. | Descomposición por bounded context en 9 microservicios con capas DDD, *database per service*, API Gateway (Ocelot) y eventos de integración por Kafka con Outbox. | PR [#1](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/1) a [#10](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/10) (22/11/2026) |
+| 4 | API Gateway | `GET /health` devolvía 404 porque Ocelot atiende todas las rutas; el puerto de destino estaba fijo. | Middleware de health check antes de Ocelot y puerto de destino configurable para Container Apps. | [9bfc01c](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/9bfc01c) |
+| 5 | Mensajería (PayId.Shared) | Los consumidores fallaban si el tópico de Kafka todavía no existía. | Creación de los tópicos suscritos al arrancar y refresco de metadatos cada 15 s. | [d4249b8](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/d4249b8) |
+| 6 | Outbox (PayId.Shared) | Las pruebas solo veían parte de los eventos publicados. | Vaciado completo del Outbox cuando las pruebas inspeccionan los eventos publicados. | [20322f2](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/20322f2) |
 
 <a id="chapter-5-configuration"></a>
 ## 5.2. Software Configuration Management
@@ -3043,12 +3047,137 @@ Al momento de la captura el tablero registra **23 tarjetas en In Progress** y **
 <a id="sprint4-development"></a>
 #### 5.3.4.2. Development Evidence for Sprint Review
 
-[Pendiente] Sprint en curso (16/11/2026 al 06/12/2026). Al 22/11/2026 no hay commits de los integrantes en este periodo.
+Durante el Sprint 4 se completó la refactorización del backend modular `PayID-Backend` a una arquitectura de microservicios en un repositorio independiente: [PayID-Backend-Microservices](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices). La solución tiene **9 microservicios** (Identity, Users, Security, Documents, Payments, Notifications, Compliance, Academic y Audit), un **API Gateway** con Ocelot y una librería compartida (`PayId.Shared`). Cada servicio usa su propia base de datos MySQL y los servicios se comunican de forma asíncrona mediante Kafka con el patrón Outbox.
+
+Cada servicio tiene cuatro proyectos en capas DDD (`Domain`, `Application`, `Infrastructure` e `Interfaces`) y un proyecto de pruebas propio. El trabajo se integró con GitFlow: cada microservicio llegó a `develop` mediante su rama `feature/*` y su Pull Request (PR #1 a #11). Después, la rama `release/1.0.0` se fusionó en `main` mediante el PR #12 el 27/11/2026.
+
+| PR | Rama | Alcance | Estado |
+|---|---|---|---|
+| [#1](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/1) | feature/setup-solution | Solución base, building blocks y API Gateway | Merged |
+| [#2](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/2) | feature/us1-us3-us16-us22-identidad | Microservicio Identity (US1, US3, US16, US22) | Merged |
+| [#3](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/3) | feature/us17-us3-us4-us9-us11-documentos | Microservicio Documents (US3, US4, US9, US11, US17) | Merged |
+| [#4](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/4) | feature/us2-sprint2-usuarios | Microservicio Users (US2, perfil y PIN) | Merged |
+| [#5](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/5) | feature/sprint2-seguridad-dispositivos | Microservicio Security (dispositivos e incidentes) | Merged |
+| [#6](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/6) | feature/us5-us6-us7-us19-pagos-billetera | Microservicio Payments y billetera (US5, US6, US7, US19) | Merged |
+| [#7](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/7) | feature/us10-us21-notificaciones | Microservicio Notifications (US9, US10, US21) | Merged |
+| [#8](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/8) | feature/compliance-consentimientos | Microservicio Compliance (consentimientos, Ley 29733) | Merged |
+| [#9](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/9) | feature/academico-credenciales-sunedu | Microservicio Academic (credenciales con SUNEDU simulado) | Merged |
+| [#10](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/10) | feature/auditoria-registro-eventos | Microservicio Audit (registro inmutable de eventos) | Merged |
+| [#11](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/11) | feature/despliegue-azure-docs | Infraestructura Azure (Bicep), pipeline, OpenAPI y documentación | Merged |
+| [#12](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/pull/12) | release/1.0.0 → main | Release 1.0.0 | Merged (27/11/2026) |
+
+Commits del Sprint 4 relacionados con la implementación (sin commits de merge):
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+|---|---|---|---|---|---|
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/setup-solution (PR #1) | [53be16d](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/53be16d) | chore: set up solution, shared building blocks and API gateway | Incluye Directory.Build.props, versiones centralizadas, librería PayId.Shared (dominio base, outbox, Kafka, JWT, Swagger, OpenTelemetry, Polly), API Gateway con… | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/setup-solution (PR #1) | [849cac0](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/849cac0) | chore: normalize line endings with gitattributes | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us1-us3-us16-us22-identidad (PR #2) | [3534cd8](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/3534cd8) | feat(identity): US1 registro de usuario con correo o celular | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us1-us3-us16-us22-identidad (PR #2) | [6d8faa5](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/6d8faa5) | feat(identity): US22 inicio de sesión con bloqueo tras 5 intentos fallidos | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us1-us3-us16-us22-identidad (PR #2) | [0a071ad](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/0a071ad) | feat(identity): US16 API de autenticación con JWT y refresh tokens en Redis | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us1-us3-us16-us22-identidad (PR #2) | [51aa6cd](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/51aa6cd) | feat(identity): US3 validación de identidad con RENIEC y estado pendiente | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us1-us3-us16-us22-identidad (PR #2) | [33ad461](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/33ad461) | chore(identity): persistencia MySQL, migraciones, composición y pasos BDD | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us1-us3-us16-us22-identidad (PR #2) | [1349d6c](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/1349d6c) | chore: ignore Reqnroll generated feature code | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us1-us3-us16-us22-identidad (PR #2) | [3f6af16](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/3f6af16) | fix(ci): exclude shared test helpers from test discovery and accept enum names in JSON | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us1-us3-us16-us22-identidad (PR #2) | [63c0d24](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/63c0d24) | chore: keep Reqnroll generated code out of the repository | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us17-us3-us4-us9-us11-documentos (PR #3) | [6f99747](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/6f99747) | feat(documents): US17 API de documentos y US3 registro de DNI con validación RENIEC | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us17-us3-us4-us9-us11-documentos (PR #3) | [49ff777](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/49ff777) | feat(documents): US4 renovaciones, US9 alertas de vencimiento y US11 paquete offline firmado | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us17-us3-us4-us9-us11-documentos (PR #3) | [0220928](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/0220928) | chore(documents): persistencia MySQL, migraciones, composición y pasos BDD | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us2-sprint2-usuarios (PR #4) | [b77d56f](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/b77d56f) | feat(users): US2 perfiles familiares del titular | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us2-sprint2-usuarios (PR #4) | [808a923](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/808a923) | feat(users): perfil del titular y PIN transaccional (Sprint 2) | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us2-sprint2-usuarios (PR #4) | [996d4c1](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/996d4c1) | chore(users): persistencia MySQL, migraciones, composición y pruebas de integración | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/sprint2-seguridad-dispositivos (PR #5) | [c6741fe](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/c6741fe) | feat(security): dispositivos de confianza e incidentes por bloqueo de cuenta (Sprint 2) | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/sprint2-seguridad-dispositivos (PR #5) | [898ef6b](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/898ef6b) | chore(security): persistencia MySQL, migraciones y composición | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us5-us6-us7-us19-pagos-billetera (PR #6) | [20322f2](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/20322f2) | fix(shared): drain the whole outbox when tests inspect published events | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us5-us6-us7-us19-pagos-billetera (PR #6) | [ad8709c](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/ad8709c) | feat(payments): US5 recarga de tarjeta de transporte idempotente con compensación | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us5-us6-us7-us19-pagos-billetera (PR #6) | [a5697df](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/a5697df) | feat(payments): US19 billetera con recarga, saldo y transferencias (Sprint 2) | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us5-us6-us7-us19-pagos-billetera (PR #6) | [55567a3](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/55567a3) | feat(payments): US6 pago de deudas y US7 historial de transacciones paginado | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us5-us6-us7-us19-pagos-billetera (PR #6) | [4ef3ab1](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/4ef3ab1) | chore(payments): persistencia MySQL con concurrencia optimista, migraciones y composición | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us10-us21-notificaciones (PR #7) | [3f4d4c7](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/3f4d4c7) | feat(notifications): US10 y US21 centro de notificaciones alimentado por eventos | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us10-us21-notificaciones (PR #7) | [673c61d](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/673c61d) | chore(notifications): persistencia MySQL, migraciones y composición | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/compliance-consentimientos (PR #8) | [b078998](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/b078998) | feat(compliance): gestión de consentimientos Ley 29733 con historial y evento ConsentUpdated | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/compliance-consentimientos (PR #8) | [a88635b](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/a88635b) | chore(compliance): migración inicial, solución y docker-compose | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/academico-credenciales-sunedu (PR #9) | [ef94fd5](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/ef94fd5) | feat(academic): verificación de credenciales académicas contra SUNEDU simulado (propuesto) | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/academico-credenciales-sunedu (PR #9) | [6d7805c](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/6d7805c) | chore(academic): migración inicial, solución y docker-compose | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/auditoria-registro-eventos (PR #10) | [586c944](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/586c944) | feat(audit): registro append-only de eventos de integración y consulta por auditor (propuesto) | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/auditoria-registro-eventos (PR #10) | [3771108](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/3771108) | chore(audit): migración inicial, solución y docker-compose | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/despliegue-azure-docs (PR #11) | [d4249b8](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/d4249b8) | fix(messaging): crear tópicos suscritos al arrancar y refrescar metadatos cada 15 s | Sin esto, un consumidor suscrito a un tópico aún inexistente tardaba hasta 5 minutos en recibir eventos (detectado con docker compose y scripts/smoke-test.sh). | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/despliegue-azure-docs (PR #11) | [9bfc01c](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/9bfc01c) | fix(gateway): atender /health antes de Ocelot y puerto de destino configurable para Container Apps | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/despliegue-azure-docs (PR #11) | [314d953](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/314d953) | feat(deploy): infraestructura Azure Container Apps en Bicep y pipeline OIDC de despliegue | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/despliegue-azure-docs (PR #11) | [c8cf57d](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/c8cf57d) | ci: validar plantilla Bicep y construir imágenes Docker en cada PR | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/despliegue-azure-docs (PR #11) | [97960a7](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/97960a7) | test: prueba de humo extremo a extremo y exportación de OpenAPI | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/despliegue-azure-docs (PR #11) | [ec01b80](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/ec01b80) | docs: contratos OpenAPI de los 9 microservicios con ejemplos | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/despliegue-azure-docs (PR #11) | [2fd2d14](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/2fd2d14) | docs: arquitectura, decisiones ADD, contradicciones, despliegue Azure, evidencias y README | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/despliegue-azure-docs (PR #11) | [7545864](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/7545864) | chore: permisos de ejecución para los scripts | — | 22/11/2026 |
 
 <a id="sprint4-testing"></a>
 #### 5.3.4.3. Testing Suite Evidence for Sprint Review
 
-[Pendiente] Sprint en curso; se completa para el TF1 (semana 15).
+Cada microservicio tiene su propio proyecto de pruebas en `tests/<Servicio>/PayId.<Servicio>.Tests`, con tres niveles:
+
+- **Pruebas unitarias** (xUnit) de las reglas de dominio.
+- **Pruebas de integración** con `WebApplicationFactory` y **Testcontainers** (MySQL real en un contenedor).
+- **Pruebas de aceptación BDD** escritas en Gherkin y ejecutadas con **Reqnroll**.
+
+La suite completa se ejecuta en GitHub Actions (workflow `CI`, job `build-test`) en cada Pull Request y en cada push a `develop`, `release/*` y `main`. Los resultados se publican como el artefacto `test-results`.
+
+**Resultado de la ejecución sobre `main` (run [46027024623](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/actions/runs/46027024623), 27/11/2026):**
+
+| Proyecto de pruebas | Correctas | Con error | Total |
+|---|---|---|---|
+| PayId.Identity.Tests | 36 | 0 | 36 |
+| PayId.Payments.Tests | 28 | 0 | 28 |
+| PayId.Documents.Tests | 22 | 0 | 22 |
+| PayId.Users.Tests | 19 | 0 | 19 |
+| PayId.Notifications.Tests | 10 | 0 | 10 |
+| PayId.Security.Tests | 9 | 0 | 9 |
+| PayId.Compliance.Tests | 8 | 0 | 8 |
+| PayId.Academic.Tests | 7 | 0 | 7 |
+| PayId.Audit.Tests | 7 | 0 | 7 |
+| **Total** | **146** | **0** | **146** |
+
+Para ejecutar la suite en local, Docker debe estar encendido, porque las pruebas de integración y BDD levantan MySQL con Testcontainers:
+
+```bash
+dotnet test PayID.sln
+```
+
+[Pendiente captura] Captura de la terminal con el resultado de `dotnet test` y captura del run de GitHub Actions con el job `build-test` en verde.
+
+**Escenarios BDD (archivos .feature) por microservicio:**
+
+| Microservicio | Archivo .feature | Feature | Escenarios |
+|---|---|---|---|
+| Academic | [Academico_Credenciales.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Academic/PayId.Academic.Tests/Features/Academico_Credenciales.feature) | Académico - Credenciales verificadas con SUNEDU | 3 |
+| Audit | [Auditoria_Eventos.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Audit/PayId.Audit.Tests/Features/Auditoria_Eventos.feature) | Auditoría - Registro inmutable de eventos | 2 |
+| Compliance | [Compliance_Consentimientos.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Compliance/PayId.Compliance.Tests/Features/Compliance_Consentimientos.feature) | Compliance - Consentimientos de datos personales (Ley 29733) | 3 |
+| Documents | [US17_ApiDocumentos.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Documents/PayId.Documents.Tests/Features/US17_ApiDocumentos.feature) | US17 - API de documentos | 3 |
+| Documents | [US3_RegistroDni.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Documents/PayId.Documents.Tests/Features/US3_RegistroDni.feature) | US3 - Registro del DNI con validación RENIEC | 2 |
+| Documents | [US4_US9_US11_Documentos.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Documents/PayId.Documents.Tests/Features/US4_US9_US11_Documentos.feature) | US4, US9 y US11 - Renovación, alertas de vencimiento y uso sin conexión | 4 |
+| Identity | [US16_ApiAutenticacion.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Identity/PayId.Identity.Tests/Features/US16_ApiAutenticacion.feature) | US16 - API de autenticación | 3 |
+| Identity | [US1_Registro.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Identity/PayId.Identity.Tests/Features/US1_Registro.feature) | US1 - Registro de usuario con correo o celular | 4 |
+| Identity | [US22_InicioSesion.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Identity/PayId.Identity.Tests/Features/US22_InicioSesion.feature) | US22 - Inicio de sesión con bloqueo por intentos fallidos | 3 |
+| Identity | [US3_ValidacionReniec.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Identity/PayId.Identity.Tests/Features/US3_ValidacionReniec.feature) | US3 - Validación de identidad con RENIEC | 4 |
+| Notifications | [US10_US21_Notificaciones.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Notifications/PayId.Notifications.Tests/Features/US10_US21_Notificaciones.feature) | US9, US10 y US21 - Alertas y centro de notificaciones | 4 |
+| Payments | [US19_Billetera.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Payments/PayId.Payments.Tests/Features/US19_Billetera.feature) | US19 - Billetera digital | 4 |
+| Payments | [US5_RecargaTransporte.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Payments/PayId.Payments.Tests/Features/US5_RecargaTransporte.feature) | US5 - Recarga de tarjeta de transporte | 5 |
+| Payments | [US6_US7_DeudasHistorial.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Payments/PayId.Payments.Tests/Features/US6_US7_DeudasHistorial.feature) | US6 y US7 - Pago de deudas e historial de transacciones | 3 |
+| Security | [Seguridad_Dispositivos.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Security/PayId.Security.Tests/Features/Seguridad_Dispositivos.feature) | Sprint 2 - Dispositivos de confianza e incidentes de seguridad | 4 |
+| Users | [US2_PerfilesFamiliares.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Users/PayId.Users.Tests/Features/US2_PerfilesFamiliares.feature) | US2 - Perfiles familiares | 5 |
+| **Total** | **16 archivos** | | **56** |
+
+Ejemplo: `US22_InicioSesion.feature` (microservicio Identity) cubre el inicio de sesión exitoso, las credenciales incorrectas y el bloqueo de la cuenta tras cinco intentos fallidos. Esos escenarios corresponden a los criterios de aceptación de la US22 del capítulo III.
+
+**Commits relacionados con testing en el Sprint 4:**
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+|---|---|---|---|---|---|
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us1-us3-us16-us22-identidad (PR #2) | [33ad461](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/33ad461) | chore(identity): persistencia MySQL, migraciones, composición y pasos BDD | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us1-us3-us16-us22-identidad (PR #2) | [3f6af16](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/3f6af16) | fix(ci): exclude shared test helpers from test discovery and accept enum names in JSON | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us17-us3-us4-us9-us11-documentos (PR #3) | [0220928](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/0220928) | chore(documents): persistencia MySQL, migraciones, composición y pasos BDD | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us2-sprint2-usuarios (PR #4) | [996d4c1](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/996d4c1) | chore(users): persistencia MySQL, migraciones, composición y pruebas de integración | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/us5-us6-us7-us19-pagos-billetera (PR #6) | [20322f2](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/20322f2) | fix(shared): drain the whole outbox when tests inspect published events | — | 22/11/2026 |
+| Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices | feature/despliegue-azure-docs (PR #11) | [97960a7](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/commit/97960a7) | test: prueba de humo extremo a extremo y exportación de OpenAPI | — | 22/11/2026 |
 
 <a id="sprint4-execution"></a>
 #### 5.3.4.4. Execution Evidence for Sprint Review
@@ -3075,16 +3204,71 @@ Se verificó el estado accesible de los componentes publicados de PayID el 23/11
 
 ![Captura de la publicación v1.0.0 de PayID Mobile en GitHub Releases](assets/report/cap-5/sprint-4-mobile-release.jpg)
 
-*Alcance de la evidencia: estado público de los despliegues consultado el 23/11/2026. La ejecución de flujos autenticados y la captura de la app móvil en un dispositivo quedan pendientes. La relación de cambios propios del Sprint 4 se documentará en 5.3.4.2 cuando existan commits del sprint.*
+*Alcance de la evidencia: estado público de los despliegues consultado el 23/11/2026. La ejecución de flujos autenticados y la captura de la app móvil en un dispositivo quedan pendientes. Los cambios propios del Sprint 4 (backend de microservicios) se documentan en 5.3.4.2, y su ejecución integrada (docker compose con prueba de humo) en 5.3.4.6.*
 
 <a id="sprint4-api-docs"></a>
 #### 5.3.4.5. Microservices Documentation Evidence for Sprint Review
 
-La API REST de PayID está documentada con OpenAPI 3.0 (Swagger UI) en el backend desplegado:
+La documentación del Sprint 4 corresponde al backend de microservicios. Cada uno de los 9 servicios expone su contrato **OpenAPI 3** con Swagger UI. Los contratos se exportaron de los servicios en ejecución con `scripts/export-openapi.sh` y están versionados en [`docs/openapi/`](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/tree/main/docs/openapi), en formato JSON y como tabla en Markdown. Todas las rutas se publican a través del API Gateway con el prefijo `/api/v1`.
 
-https://payid-backend-n573.onrender.com/swagger/index.html
+Se documentan **46 operaciones REST** en 9 microservicios:
 
-Al 30/11/2026 Swagger expone **24 operaciones** agrupadas por módulo (tags). El despliegue actual es un backend modular ASP.NET Core; la documentación se presenta **por servicio lógico** (Auth, Documents, Family, Notifications, Payments, Support y Wallet). La separación física en procesos/microservicios independientes sigue pendiente del criterio de refactorización.
+| Microservicio | Verbo | Ruta (vía API Gateway) | Acción | Contrato |
+|---|---|---|---|---|
+| Academic | POST | `/api/v1/academic/credentials` | Registra una credencial y la verifica con SUNEDU. | [academic.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/academic.md) |
+| Academic | GET | `/api/v1/academic/credentials` | Lista las credenciales del usuario. | [academic.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/academic.md) |
+| Academic | GET | `/api/v1/academic/credentials/{id}` | Detalle de una credencial propia. | [academic.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/academic.md) |
+| Audit | GET | `/api/v1/audit/events` | Eventos registrados, del más reciente al más antiguo. Sin rol "auditor" solo se ven los eventos propios. | [audit.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/audit.md) |
+| Compliance | GET | `/api/v1/compliance/consents` | Consentimientos vigentes del usuario. | [compliance.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/compliance.md) |
+| Compliance | PUT | `/api/v1/compliance/consents/{type}` | Otorga o revoca un consentimiento (propuesto). Publica ConsentUpdated. | [compliance.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/compliance.md) |
+| Compliance | GET | `/api/v1/compliance/consents/history` | Historial de cambios de consentimiento (propuesto). | [compliance.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/compliance.md) |
+| Documents | POST | `/api/v1/documents` | Registra un documento del titular o de un perfil familiar. | [documents.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/documents.md) |
+| Documents | GET | `/api/v1/documents` | Lista los documentos del usuario (filtro opcional por perfil familiar). | [documents.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/documents.md) |
+| Documents | GET | `/api/v1/documents/{id}` | Detalle de un documento propio. | [documents.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/documents.md) |
+| Documents | DELETE | `/api/v1/documents/{id}` | Elimina un documento propio. | [documents.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/documents.md) |
+| Documents | POST | `/api/v1/documents/{id}/renewals` | Inicia la renovación de un documento (US4). | [documents.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/documents.md) |
+| Documents | GET | `/api/v1/documents/offline-package` | Paquete firmado de documentos activos para uso sin conexión (US11). Expuesto en el gateway como /mobile/v1/documents/offline-package. | [documents.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/documents.md) |
+| Documents | GET | `/api/v1/renewals/{id}` | Estado de una renovación propia. | [documents.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/documents.md) |
+| Identity | POST | `/api/v1/auth/login` | Inicia sesión y emite tokens. Tras 5 intentos fallidos la cuenta se bloquea 15 minutos. | [identity.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/identity.md) |
+| Identity | POST | `/api/v1/auth/refresh` | Renueva el access token (rota el refresh token). | [identity.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/identity.md) |
+| Identity | POST | `/api/v1/auth/logout` | Cierra la sesión revocando el refresh token. | [identity.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/identity.md) |
+| Identity | POST | `/api/v1/identity/validations` | Solicita la validación del DNI del usuario autenticado. | [identity.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/identity.md) |
+| Identity | GET | `/api/v1/identity/validations/{id}` | Consulta el estado de una validación propia. | [identity.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/identity.md) |
+| Identity | POST | `/api/v1/users` | Crea una cuenta con correo o celular. | [identity.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/identity.md) |
+| Notifications | GET | `/api/v1/notifications` | Bandeja de notificaciones paginada. | [notifications.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/notifications.md) |
+| Notifications | GET | `/api/v1/notifications/unread-count` | Cantidad de notificaciones no leídas (propuesto, para el badge de la app). | [notifications.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/notifications.md) |
+| Notifications | PATCH | `/api/v1/notifications/{id}/read` | Marca una notificación como leída. | [notifications.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/notifications.md) |
+| Payments | POST | `/api/v1/payments/top-ups` | Recarga una tarjeta de transporte. Repetir la misma Idempotency-Key devuelve el pago original sin cobrar de nuevo. | [payments.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/payments.md) |
+| Payments | GET | `/api/v1/payments/debts` | Lista las deudas del usuario (SAT, MTC) sincronizadas con el proveedor (propuesto). | [payments.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/payments.md) |
+| Payments | POST | `/api/v1/payments/debts/{id}/pay` | Paga una deuda pendiente. | [payments.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/payments.md) |
+| Payments | GET | `/api/v1/payments/{id}` | Consulta un pago propio. | [payments.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/payments.md) |
+| Payments | GET | `/api/v1/transactions` | Movimientos de billetera y tarjetas, del más reciente al más antiguo. | [payments.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/payments.md) |
+| Payments | GET | `/api/v1/wallet/cards` | Tarjetas de transporte vinculadas. | [payments.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/payments.md) |
+| Payments | POST | `/api/v1/wallet/cards` | Vincula una tarjeta de transporte (propuesto). | [payments.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/payments.md) |
+| Payments | GET | `/api/v1/wallet/balance` | Saldo de la billetera. | [payments.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/payments.md) |
+| Payments | POST | `/api/v1/wallet/recharge` | Recarga la billetera con tarjeta. | [payments.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/payments.md) |
+| Payments | POST | `/api/v1/wallet/transfer` | Transfiere saldo a otra billetera PayID. | [payments.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/payments.md) |
+| Payments | GET | `/api/v1/wallet/transactions` | Movimientos de la billetera. | [payments.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/payments.md) |
+| Security | POST | `/api/v1/devices` | Registra un dispositivo; si ya existe, actualiza su última conexión. | [security.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/security.md) |
+| Security | GET | `/api/v1/devices` | Lista los dispositivos activos. | [security.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/security.md) |
+| Security | DELETE | `/api/v1/devices/{id}` | Revoca un dispositivo. | [security.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/security.md) |
+| Security | GET | `/api/v1/security/incidents` | Lista los incidentes de seguridad del usuario (por ejemplo, bloqueos de cuenta). | [security.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/security.md) |
+| Users | POST | `/api/v1/profiles` | Agrega un perfil familiar (máximo 5). | [users.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/users.md) |
+| Users | GET | `/api/v1/profiles` | Lista los perfiles familiares del titular. | [users.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/users.md) |
+| Users | GET | `/api/v1/profiles/{id}` | Detalle de un perfil familiar. | [users.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/users.md) |
+| Users | PUT | `/api/v1/profiles/{id}` | Actualiza un perfil familiar. | [users.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/users.md) |
+| Users | DELETE | `/api/v1/profiles/{id}` | Elimina un perfil familiar. | [users.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/users.md) |
+| Users | GET | `/api/v1/users/{id}/profile` | Consulta el perfil propio. | [users.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/users.md) |
+| Users | PUT | `/api/v1/users/{id}/profile` | Actualiza los datos personales. | [users.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/users.md) |
+| Users | PUT | `/api/v1/users/{id}/pin` | Define o cambia el PIN transaccional. | [users.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/openapi/users.md) |
+
+Con `docker compose up`, el Swagger UI de cada servicio está disponible en su contenedor y el gateway responde en `http://localhost:8080`. Las URL públicas se registrarán en 5.4.2 cuando se complete el despliegue en Azure.
+
+[Pendiente captura] Swagger UI de al menos tres microservicios (Identity, Documents y Payments) ejecutándose a través de `docker compose`.
+
+**Backend modular previo (Render, Sprint 3) — referencia histórica**
+
+Las siguientes capturas corresponden al backend modular `PayID-Backend` desplegado en Render durante el Sprint 3, antes de la refactorización. Al 30/11/2026, ese Swagger exponía **24 operaciones** agrupadas por módulo (Auth, Documents, Family, Notifications, Payments, Support y Wallet).
 
 **Vista 1 — Auth, Documents, FamilyMembers y Notifications**
 
@@ -3146,17 +3330,51 @@ Ejecución contra Render: respuesta 401 con mensaje de credenciales inválidas, 
 <a id="sprint4-deployment"></a>
 #### 5.3.4.6. Software Deployment Evidence for Sprint Review
 
-[Pendiente] Sprint en curso; se completa para el TF1 (semana 15).
+En el Sprint 4 se preparó el despliegue de los microservicios en **Microsoft Azure** con infraestructura como código y un pipeline de GitHub Actions:
+
+| Elemento | Archivo | Qué hace | Estado verificado |
+|---|---|---|---|
+| Imágenes Docker | `src/**/Dockerfile`, `docker-compose.yml` | Una imagen por microservicio y otra para el gateway. | El job `docker-images` del workflow `CI` construye las 10 imágenes sin errores ([run](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/actions/runs/46027024623)). |
+| Infraestructura como código | [`deploy/azure/main.bicep`](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/deploy/azure/main.bicep) | Container Apps Environment, ACR, MySQL Flexible Server (una base por servicio), Event Hubs (Kafka), Azure Cache for Redis, Key Vault, Log Analytics y una identidad administrada. | El job `bicep` del workflow `CI` compila y valida la plantilla sin errores ([run](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/actions/runs/46027024623)). |
+| Pipeline de despliegue | [`.github/workflows/deploy-azure.yml`](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/.github/workflows/deploy-azure.yml) | Login OIDC en Azure, despliegue de la infraestructura, push de imágenes a ACR y actualización de las Container Apps. | El run [46027024589](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/actions/runs/46027024589) (27/11/2026) **falló en el login**: el repositorio todavía no tiene configurados los secretos `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` y `AZURE_SUBSCRIPTION_ID` ni las variables `AZURE_RESOURCE_GROUP` y `AZURE_LOCATION`. |
+| Ejecución integrada local | [`docs/evidencias/ejecucion-local.md`](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/evidencias/ejecucion-local.md) | `docker compose up` con los 9 servicios, el gateway, MySQL, Kafka, Redis y Jaeger, y la prueba de humo `scripts/smoke-test.sh`. | 14 contenedores en ejecución; prueba de humo con **10 verificaciones correctas y 0 con error** (22/11/2026). |
+
+Prueba de humo extremo a extremo a través del gateway (registro, login, evento `UserRegistered` por Kafka, recarga idempotente y registro en Notificaciones y Auditoría):
+
+```
+Gateway: http://localhost:8080
+  OK   GET /health (200)
+  OK   POST /api/v1/users (201)
+  OK   POST /api/v1/auth/login (token emitido)
+  OK   Usuarios crea el perfil (200)
+  OK   GET /api/v1/compliance/consents (200)
+  OK   POST /api/v1/payments/top-ups (201)
+  OK   POST top-ups repetido (idempotente) (200)
+  OK   Notificaciones registra el pago (True)
+  OK   Auditoría registra UserRegistered (1)
+  OK   Auditoría registra PaymentCompleted (1)
+Resultado: 10 correctas, 0 con error
+```
+
+**Pendiente para el cierre TF1:** configurar las credenciales OIDC de Azure en el repositorio, volver a ejecutar *Deploy Azure* y registrar en 5.4.2 la URL pública del gateway, el run exitoso y las capturas del portal de Azure.
+
+[Pendiente captura] Run de GitHub Actions `CI` en verde (jobs `build-test`, `docker-images` y `bicep`), `docker compose ps` con los 14 contenedores y la salida de `smoke-test.sh`.
 
 <a id="sprint4-collaboration"></a>
 #### 5.3.4.7. Team Collaboration Insights during Sprint
 
+El corte es del 30/11/2026 y cubre el periodo del Sprint 4 desde el 16/11/2026. Se cuentan los commits sin merges en todas las ramas de los repositorios de la organización:
+
 | Integrante | Repositorios (commits) | Total | Observación |
 |---|---|---|---|
-| Mora Blas, Diego Alonzo | — | 0 | Sin commits registrados en los repositorios de la organización en este sprint. |
-| Mallqui Vilca, Dhilsen Armil | — | 0 | Sin commits registrados en los repositorios de la organización en este sprint. |
-| Taquiri Calderón, Jhunior Giussepe | — | 0 | Sin commits registrados en los repositorios de la organización en este sprint. |
-| Tasayco Osorio, Raul Hiroshi | — | 0 | Sin commits registrados en los repositorios de la organización en este sprint. |
+| Mora Blas, Diego Alonzo | — | 0 | Sin commits registrados en los repositorios de la organización durante el sprint. |
+| Mallqui Vilca, Dhilsen Armil | PayID-Project-Report (13) | 13 | Informe: Swagger, To-Be e Impact Map, backlogs y conclusiones. |
+| Taquiri Calderón, Jhunior Giussepe | PayID-Backend-Microservices (43), PayID-Project-Report (15) | 58 | Refactorización a 9 microservicios, API Gateway, pruebas, pipeline e infraestructura Azure (PR #1 a #12); Student Outcome en el informe. |
+| Tasayco Osorio, Raul Hiroshi | PayID-Project-Report (2) | 2 | Diagrama de arquitectura del informe. |
+
+Los repositorios PayID-Backend, PayID-Frontend-Web-Application, PayID-Mobile-App, PayID-Landing-Page y StructurizrCodePayID no registran commits durante el Sprint 4.
+
+[Pendiente captura] *Insights → Contributors* de PayID-Backend-Microservices y PayID-Project-Report, y la lista de Pull Requests cerrados del repositorio de microservicios.
 
 <a id="sprint4-kanban"></a>
 #### 5.3.4.8. Kanban Board
@@ -3172,49 +3390,84 @@ Tablero Trello: [PayID — Backlog Sprint 4](https://trello.com/invite/b/6b0468f
 
 ### 5.4.1. Cloud Architecture Diagram
 
-Diseño de arquitectura en la nube propuesto para PayID, alineado con la configuración descrita en 5.2.4 (proveedor **Microsoft Azure**). El diagrama identifica los servicios cloud a utilizar cuando se complete el despliegue TF1.
+La arquitectura cloud de PayID usa **Microsoft Azure** y está definida como código en [`deploy/azure/main.bicep`](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/deploy/azure/main.bicep). Los microservicios se ejecutan como **Azure Container Apps**: contenedores administrados con escalado automático e ingress HTTPS, sin tener que operar un clúster de Kubernetes. Solo el API Gateway tiene ingress externo; los 9 microservicios tienen ingress interno dentro del Container Apps Environment.
 
 ```mermaid
 flowchart LR
   subgraph Clients["Clientes"]
-    Web["App Web<br/>GitHub Pages / Vue"]
-    Mobile["App Móvil<br/>Flutter APK"]
+    Web["App Web<br/>Vue"]
+    Mobile["App Móvil<br/>Flutter"]
   end
 
-  subgraph Azure["Microsoft Azure"]
-    GW["API Gateway / Ingress<br/>AKS LoadBalancer"]
-    ACR["Azure Container Registry"]
-    AKS["Azure Kubernetes Service<br/>pods de microservicios"]
-    KV["Azure Key Vault<br/>secrets JWT y connection strings"]
-    DB["Azure Database for MySQL"]
+  subgraph CI["GitHub"]
+    GHA["GitHub Actions<br/>CI: build · test · bicep<br/>Deploy Azure (OIDC)"]
   end
 
-  subgraph CI["CI/CD"]
-    GHA["GitHub Actions<br/>build · test · push · deploy"]
+  subgraph Azure["Microsoft Azure — Resource Group PayID"]
+    ACR["Azure Container Registry<br/>imágenes por servicio"]
+    subgraph ENV["Container Apps Environment"]
+      GW["API Gateway (Ocelot)<br/>ingress externo HTTPS"]
+      MS["9 microservicios<br/>Identity · Users · Security · Documents<br/>Payments · Notifications · Compliance<br/>Academic · Audit<br/>ingress interno"]
+    end
+    DB["Azure Database for MySQL<br/>Flexible Server<br/>una base por servicio"]
+    EH["Azure Event Hubs<br/>endpoint Kafka"]
+    RD["Azure Cache for Redis<br/>refresh tokens y caché"]
+    KV["Azure Key Vault<br/>JWT, cadenas de conexión"]
+    LA["Log Analytics<br/>logs y métricas"]
+    MI["Managed Identity<br/>AcrPull y lectura de Key Vault"]
   end
 
   Web --> GW
   Mobile --> GW
-  GW --> AKS
-  AKS --> DB
-  AKS --> KV
+  GW --> MS
+  MS --> DB
+  MS <--> EH
+  MS --> RD
+  MS -.secretos.-> KV
+  ENV -.-> LA
   GHA --> ACR
-  ACR --> AKS
+  GHA --> ENV
+  ACR --> ENV
+  MI -.-> ACR
+  MI -.-> KV
 ```
 
-| Servicio Azure | Uso en PayID |
-|---|---|
-| Azure Kubernetes Service (AKS) | Ejecutar los contenedores de microservicios (Auth, Documentos, Pagos/Wallet, etc.). |
-| Azure Container Registry (ACR) | Almacenar las imágenes Docker publicadas por el pipeline. |
-| Azure Database for MySQL | Persistencia de datos de la aplicación. |
-| Azure Key Vault | Secrets: `ConnectionStrings__DefaultConnection`, `JwtSettings__Secret` y demás. |
-| GitHub Actions | CI/CD: build, test, push a ACR y despliegue en AKS. |
+| Servicio Azure | Recurso en Bicep | Uso en PayID |
+|---|---|---|
+| Azure Container Apps | `Microsoft.App/managedEnvironments`, `Microsoft.App/containerApps` | Ejecuta el API Gateway y los 9 microservicios como contenedores independientes con escalado automático. |
+| Azure Container Registry | `Microsoft.ContainerRegistry/registries` | Guarda las imágenes Docker que publica el pipeline. |
+| Azure Database for MySQL Flexible Server | `Microsoft.DBforMySQL/flexibleServers` y `databases` | Una base de datos por microservicio (patrón *database per service*). |
+| Azure Event Hubs | `Microsoft.EventHub/namespaces` | Broker de eventos compatible con Kafka para la comunicación asíncrona (Outbox y eventos de integración). |
+| Azure Cache for Redis | `Microsoft.Cache/redis` | Refresh tokens y caché distribuida. |
+| Azure Key Vault | `Microsoft.KeyVault/vaults` y `secrets` | Secreto JWT, cadenas de conexión por servicio y credenciales de Kafka y Redis. |
+| Log Analytics | `Microsoft.OperationalInsights/workspaces` | Logs y métricas del Container Apps Environment. |
+| Managed Identity | `Microsoft.ManagedIdentity/userAssignedIdentities` | Permite a las apps descargar imágenes de ACR y leer Key Vault sin credenciales en el código. |
+| GitHub Actions (OIDC) | `.github/workflows/deploy-azure.yml` | Despliega la infraestructura y las imágenes sin guardar contraseñas de Azure en el repositorio. |
+
+*Nota:* en los sprints anteriores el diseño consideraba Azure Kubernetes Service (AKS). Para el TF1 se eligió Container Apps porque reduce la operación del clúster y el costo para un equipo pequeño, y mantiene el despliegue independiente por servicio. La documentación del repositorio incluye la [alternativa AKS](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/despliegue-azure.md).
 
 ### 5.4.2. Cloud Architecture Deployment
 
-**Estado actual (verificado):** backend en **Render** (`https://payid-backend-n573.onrender.com`), aplicación web en **GitHub Pages** y app móvil como **APK** en GitHub Releases.
+**Estado verificado al 30/11/2026:**
 
-**Brecha TF1:** Render / GitHub Pages / APK no reemplazan el requisito de desplegar en AWS, Microsoft Azure o Google Cloud usando servicios del proveedor. Falta evidenciar el despliegue real en Azure (pods en AKS, ACR, Key Vault y MySQL) con capturas y URLs verificables.
+| Ítem | Estado |
+|---|---|
+| Plantilla Bicep de toda la infraestructura | Lista y validada en CI (job `bicep`). |
+| Imágenes Docker de los 10 componentes | Se construyen en CI (job `docker-images`). |
+| Pipeline *Deploy Azure* (OIDC) | Implementado. La última ejecución ([46027024589](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/actions/runs/46027024589)) falló porque faltan las credenciales de Azure en el repositorio. |
+| Recursos creados en Azure y URL pública del gateway | **Pendiente.** |
+
+**Pasos para completar el despliegue** (detallados en [docs/despliegue-azure.md](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/docs/despliegue-azure.md)):
+
+1. Crear el grupo de recursos en la suscripción del equipo (por ejemplo, Azure for Students).
+2. Registrar una aplicación en Microsoft Entra ID con credencial federada (OIDC) para el repositorio y asignarle el rol *Contributor* sobre el grupo de recursos.
+3. Configurar en GitHub los secretos `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `MYSQL_ADMIN_PASSWORD` y `JWT_SECRET`, y las variables `AZURE_RESOURCE_GROUP` y `AZURE_LOCATION`.
+4. Ejecutar el workflow *Deploy Azure* y anotar la salida `gatewayUrl`.
+5. Ejecutar `./scripts/smoke-test.sh https://<gatewayUrl>` contra la nube y guardar la salida.
+
+[Pendiente captura] (1) Run exitoso de *Deploy Azure*; (2) grupo de recursos en el portal de Azure con sus recursos; (3) lista de Container Apps en estado *Running*; (4) Swagger o `/health` respondiendo desde la URL pública; (5) salida de la prueba de humo contra la nube.
+
+Las versiones anteriores publicadas en Render (backend modular), GitHub Pages (web) y GitHub Releases (APK) se mantienen como referencia. No sustituyen el despliegue en Azure que exige el TF1.
 
 ---
 
@@ -3430,8 +3683,8 @@ Semanas y hitos según el cronograma del curso. Estado al 22/11/2026 (semana 13)
 | Capítulo V: 5.3.2 Sprint 2 y Kanban Board | S10 | Avance 3 / TB3 | Parcial (capturas pendientes) |
 | Capítulo V: 5.3.3 Sprint 3 y Kanban Board | S12 | Avance 4 / TB4 | Parcial (backlog, pruebas y Kanban pendientes) |
 | Práctica calificada (PC) | S13 | PC | Según cronograma (no forma parte del informe) |
-| Capítulo V: 5.3.4 Sprint 4 y Kanban Board | S15 | TF1 | Pendiente |
-| Capítulo V: 5.4 Microservices Deployment | S15 | TF1 | Pendiente |
+| Capítulo V: 5.3.4 Sprint 4 y Kanban Board | S15 | TF1 | Parcial (desarrollo, pruebas, documentación OpenAPI y colaboración documentados; faltan capturas y el Kanban final) |
+| Capítulo V: 5.4 Microservices Deployment | S15 | TF1 | Parcial (diagrama Azure Container Apps e infraestructura Bicep listos; falta el despliegue real en Azure) |
 | Informe del trabajo final y DD | S15 | TF1 + DD | Parcial (versión 3.0) |
 | Examen EB1 | S16 | EB1 | Según cronograma (no forma parte del informe) |
 
