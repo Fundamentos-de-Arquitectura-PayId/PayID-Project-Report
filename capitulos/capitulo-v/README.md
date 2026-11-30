@@ -21,9 +21,9 @@ Relación entre historias de usuario y pruebas:
 | US | Escenario de aceptación | Tipo de prueba | Estado |
 |---|---|---|---|
 | US3 | Registro y validación con RENIEC; validación pendiente | Integración y aceptación | Implementado en el microservicio Documents: [US3_RegistroDni.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Documents/PayId.Documents.Tests/Features/US3_RegistroDni.feature) e Identity: [US3_ValidacionReniec.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Identity/PayId.Identity.Tests/Features/US3_ValidacionReniec.feature). Ejecutado en CI (ver 5.3.4.3). |
-| US22 | Inicio de sesión exitoso, credenciales incorrectas y bloqueo | Unitaria y aceptación | Implementado: UserLockoutTests.cs, LoginUserQueryHandlerTests.cs y US22_InicioSesion.feature (72df77c). Resultado de ejecución pendiente de captura. |
+| US22 | Inicio de sesión exitoso, credenciales incorrectas y bloqueo | Unitaria y aceptación | Implementado: UserLockoutTests.cs, LoginUserQueryHandlerTests.cs y US22_InicioSesion.feature (72df77c). Ejecutado el 30/11/2026: 17 de 17 pruebas correctas (ver 5.3.1.3). |
 | US5 | Recarga individual exitosa y datos inválidos | Integración y aceptación | Implementado en el microservicio Payments: [US5_RecargaTransporte.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Payments/PayId.Payments.Tests/Features/US5_RecargaTransporte.feature). Ejecutado en CI (ver 5.3.4.3). |
-| US16 | Credenciales válidas e inválidas (HTTP 401) | Integración | Implementado: US16_Autenticacion.feature con AuthStepDefinitions.cs y PayIdApiFactory.cs (72df77c). Resultado de ejecución pendiente de captura. |
+| US16 | Credenciales válidas e inválidas (HTTP 401) | Integración | Implementado: US16_Autenticacion.feature con AuthStepDefinitions.cs y PayIdApiFactory.cs (72df77c). Ejecutado el 30/11/2026: 17 de 17 pruebas correctas (ver 5.3.1.3). |
 | US17 | Registro y consulta mediante API | Integración | Implementado en el microservicio Documents: [US17_ApiDocumentos.feature](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/tests/Documents/PayId.Documents.Tests/Features/US17_ApiDocumentos.feature). Ejecutado en CI (ver 5.3.4.3). |
 
 Además, US01_Registro.feature y RegisterUserValidatorTests.cs cubren el registro de usuario (US1). La carpeta tests/PayId.Tests no incluye pruebas con Testcontainers.
@@ -114,7 +114,7 @@ El código de PayID se gestiona en una organización de GitHub, con un repositor
 
 Los diagramas C4 se mantienen en https://github.com/Fundamentos-de-Arquitectura-PayId/StructurizrCodePayID y el informe en https://github.com/Fundamentos-de-Arquitectura-PayId/KapakID-Project-Report. En la práctica, GitFlow se aplica de forma parcial: PayID-Backend y KapakID-Project-Report tienen ramas develop y feature/, mientras que la landing page, la aplicación web y la aplicación móvil trabajan solo sobre main.
 
-Se utiliza el flujo de trabajo GitFlow:
+Se utiliza el flujo de trabajo GitFlow (Driessen, 2010):
 
 - main: versión estable en producción.
 - develop: integración de las funcionalidades terminadas.
@@ -122,7 +122,7 @@ Se utiliza el flujo de trabajo GitFlow:
 - release/<versión>: preparación de una nueva versión.
 - hotfix/<versión>: corrección urgente sobre producción.
 
-Las versiones siguen Semantic Versioning (MAJOR.MINOR.PATCH) y los mensajes de commit siguen Conventional Commits (por ejemplo, feat: agrega bloqueo por intentos fallidos).
+Las versiones siguen Semantic Versioning (Preston-Werner, s. f.), con el formato MAJOR.MINOR.PATCH, y los mensajes de commit siguen Conventional Commits (Conventional Commits, s. f.); por ejemplo, feat: agrega bloqueo por intentos fallidos.
 
 ### 5.2.3. Source Code Style Guide & Conventions
 
@@ -195,6 +195,8 @@ Para completar la evidencia del Sprint Review deberán incorporarse una captura 
 El código fuente del backend de PayID se organiza mediante módulos funcionales y convenciones de C# que facilitan su lectura, mantenimiento y extensión. Los módulos Authentication, Documents, Payments, Wallet, Notifications y Support agrupan los componentes según sus responsabilidades dentro de la aplicación.
 
 En varios módulos se utiliza una estructura de capas compuesta por Application, Domain, Infrastructure e Interfaces. Application contiene los casos de uso y objetos de transferencia; Domain agrupa las entidades y contratos del dominio; Infrastructure implementa la persistencia y los servicios técnicos; e Interfaces expone las operaciones HTTP.
+
+En el TF1, esta estructura se aplica de forma uniforme en los 9 microservicios de PayID-Backend-Microservices, donde cada capa es un proyecto .NET separado. El diagrama de capas y las carpetas de cada servicio se presentan en la sección 4.1.4 (*Vista de capas de los microservicios*).
 
 Las principales convenciones identificadas en el proyecto se presentan a continuación:
 
@@ -270,14 +272,43 @@ En esta sección se presentan los commits de las pruebas desarrolladas durante e
 |---|---|---|---|---|---|
 | PayID-Backend | develop | 72df77c | feat: publica la API de cuentas de PayID | 05/10/2026 | Mallqui Vilca, Dhilsen |
 
-El commit 72df77c incorpora tests/PayId.Tests: pruebas unitarias (LoginUserQueryHandlerTests, RegisterUserValidatorTests, UserLockoutTests) y escenarios BDD en Gherkin (US01_Registro.feature, US16_Autenticacion.feature, US22_InicioSesion.feature). [Pendiente] Captura de la ejecución de dotnet test.
+El commit 72df77c incorpora tests/PayId.Tests: pruebas unitarias (LoginUserQueryHandlerTests, RegisterUserValidatorTests, UserLockoutTests) y escenarios BDD en Gherkin (US01_Registro.feature, US16_Autenticacion.feature, US22_InicioSesion.feature).
+
+**Ejecución de la suite (30/11/2026).** Se ejecutó `dotnet test` sobre el commit `72df77c`. El proyecto apunta a .NET 9 y en el equipo solo está instalado el SDK de .NET 10, por lo que se usó `DOTNET_ROLL_FORWARD=Major`. Resultado: **17 pruebas correctas y 0 con error**, de las cuales 9 son unitarias y 8 son escenarios BDD de US1, US16 y US22.
+
+```
+Serie de pruebas para PayID-Backend\tests\PayId.Tests\bin\Debug\net9.0\PayId.Tests.dll (.NETCoreApp,Version=v9.0)
+Correctas! - Con error:     0, Superado:    17, Omitido:     0, Total:    17, Duración: 8 s - PayId.Tests.dll (net9.0)
+```
+
+![Reporte de pruebas del Sprint 1: 17 de 17 correctas](../../assets/report/cap-5/sprint-1-dotnet-test.png)
 
 <a id="sprint1-execution"></a>
 #### 5.3.1.4. Execution Evidence for Sprint Review
 
 En esta sección se presentan capturas de las funcionalidades implementadas en el Sprint 1 en ejecución.
 
-[Pendiente] Capturas de ejecución del Sprint 1: no se encuentran en los repositorios. Las funcionalidades a evidenciar son la landing page (6d89002) y la API de cuentas (72df77c).
+Las capturas originales del Sprint 1 no se conservaron. Para tener evidencia real, el 30/11/2026 se ejecutaron otra vez los dos entregables a partir de sus commits.
+
+**Landing page (commit `6d89002` de PayID-Landing-Page).** Archivos del commit abiertos en Chrome:
+
+![Landing page de PayID en el commit 6d89002](../../assets/report/cap-5/sprint-1-landing.png)
+
+**API de cuentas (commit `72df77c` de PayID-Backend).** El backend se ejecutó en `http://localhost:5117` con una base de datos MySQL temporal (`payid_sprint1`), que se eliminó al terminar. Estas son las respuestas reales de los endpoints de US1 (registro), US16 (autenticación) y US22 (credenciales incorrectas); el token JWT se recortó:
+
+```
+$ POST http://localhost:5117/api/Auth/register
+{"id":"0f1eb655-7ffe-43a4-9e9f-94c26143e774","message":"Cuenta creada correctamente."}
+HTTP 201
+
+$ POST http://localhost:5117/api/Auth/login
+{"user":{"id":"0f1eb655-7ffe-43a4-9e9f-94c26143e774","nombre":"Usuario Demo Sprint1","email":"demo.sprint1@payid.test","telefono":null,"dni":"12345678","fechaNacimiento":"2003-05-14T00:00:00","esUniversitario":false,"premium":false},"token":"eyJ…(JWT recortado)"}
+HTTP 200
+
+$ POST http://localhost:5117/api/Auth/login  (contraseña incorrecta)
+{"message":"Email o contraseña inválidos.","errors":null}
+HTTP 401
+```
 
 <a id="sprint1-api-docs"></a>
 #### 5.3.1.5. Microservices Documentation Evidence for Sprint Review
@@ -307,7 +338,11 @@ En esta sección se documentan los endpoints implementados en el Sprint 1 median
 | /api/Wallet/transport-cards/{id}/recharge | POST | Recarga una tarjeta de transporte. | Path: id; Body: RechargeTransportCardRequest | 200 OK; 400 con mensaje de error |
 | /api/Wallet/transport-cards/{id}/transactions | GET | Lista los movimientos de una tarjeta de transporte. | Path: id (GUID) | 200 OK; 404 |
 
-Endpoints presentes en PayID-Backend al cierre del Sprint 1 (commit 3717a80 en main). Todos los módulos se ejecutan en un solo servicio ASP.NET Core; todavía no están separados en microservicios. [Pendiente] Captura de Swagger UI.
+Endpoints presentes en PayID-Backend al cierre del Sprint 1 (commit 3717a80 en main). Todos los módulos se ejecutan en un solo servicio ASP.NET Core; todavía no están separados en microservicios.
+
+Swagger UI del backend en el commit `72df77c`, ejecutado localmente el 30/11/2026 (`http://localhost:5117/swagger`). Los mismos 20 endpoints de la tabla ya están disponibles en ese commit, además de `GET /health`:
+
+![Swagger UI del backend PayID en el Sprint 1](../../assets/report/cap-5/sprint-1-swagger-local.png)
 
 <a id="sprint1-deployment"></a>
 #### 5.3.1.6. Software Deployment Evidence for Sprint Review
@@ -875,8 +910,8 @@ Commits del Sprint 4 relacionados con la implementación (sin commits de merge):
 Cada microservicio tiene su propio proyecto de pruebas en `tests/<Servicio>/PayId.<Servicio>.Tests`, con tres niveles:
 
 - **Pruebas unitarias** (xUnit) de las reglas de dominio.
-- **Pruebas de integración** con `WebApplicationFactory` y **Testcontainers** (MySQL real en un contenedor).
-- **Pruebas de aceptación BDD** escritas en Gherkin y ejecutadas con **Reqnroll**.
+- **Pruebas de integración** con `WebApplicationFactory` y **Testcontainers** (MySQL real en un contenedor) (Testcontainers, s. f.).
+- **Pruebas de aceptación BDD** escritas en Gherkin (Cucumber, s. f.) y ejecutadas con **Reqnroll** (Reqnroll, s. f.).
 
 La suite completa se ejecuta en GitHub Actions (workflow `CI`, job `build-test`) en cada Pull Request y en cada push a `develop`, `release/*` y `main`. Los resultados se publican como el artefacto `test-results`.
 
@@ -916,6 +951,57 @@ Correctas! - Con error:     0, Superado:    36, Omitido:     0, Total:    36, Du
 ```
 
 La ejecución local coincide con la de GitHub Actions: **146 pruebas correctas y 0 con error**. El detalle por prueba está en el artefacto `test-results` del [run de CI](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/actions/runs/46027024623).
+
+**Reportes de resultados por microservicio.** Las capturas corresponden al reporte HTML de VSTest de la misma ejecución local del 30/11/2026. Cada una lista, por nombre, las pruebas unitarias, las de integración y los escenarios BDD (los escenarios aparecen con su título en español).
+
+| Microservicio | Proyecto de pruebas | Total | Correctas | Con error |
+|---|---|---|---|---|
+| Identity | `tests/Identity/PayId.Identity.Tests` | 36 | 36 | 0 |
+| Users | `tests/Users/PayId.Users.Tests` | 19 | 19 | 0 |
+| Security | `tests/Security/PayId.Security.Tests` | 9 | 9 | 0 |
+| Documents | `tests/Documents/PayId.Documents.Tests` | 22 | 22 | 0 |
+| Payments | `tests/Payments/PayId.Payments.Tests` | 28 | 28 | 0 |
+| Notifications | `tests/Notifications/PayId.Notifications.Tests` | 10 | 10 | 0 |
+| Compliance | `tests/Compliance/PayId.Compliance.Tests` | 8 | 8 | 0 |
+| Academic | `tests/Academic/PayId.Academic.Tests` | 7 | 7 | 0 |
+| Audit | `tests/Audit/PayId.Audit.Tests` | 7 | 7 | 0 |
+| **Total** | | **146** | **146** | **0** |
+
+**Identity: 36 pruebas**
+
+![Reporte de pruebas del microservicio Identity: 36 de 36 correctas](../../assets/report/cap-5/tf1-tests-identity.png)
+
+**Users: 19 pruebas**
+
+![Reporte de pruebas del microservicio Users: 19 de 19 correctas](../../assets/report/cap-5/tf1-tests-users.png)
+
+**Security: 9 pruebas**
+
+![Reporte de pruebas del microservicio Security: 9 de 9 correctas](../../assets/report/cap-5/tf1-tests-security.png)
+
+**Documents: 22 pruebas**
+
+![Reporte de pruebas del microservicio Documents: 22 de 22 correctas](../../assets/report/cap-5/tf1-tests-documents.png)
+
+**Payments: 28 pruebas**
+
+![Reporte de pruebas del microservicio Payments: 28 de 28 correctas](../../assets/report/cap-5/tf1-tests-payments.png)
+
+**Notifications: 10 pruebas**
+
+![Reporte de pruebas del microservicio Notifications: 10 de 10 correctas](../../assets/report/cap-5/tf1-tests-notifications.png)
+
+**Compliance: 8 pruebas**
+
+![Reporte de pruebas del microservicio Compliance: 8 de 8 correctas](../../assets/report/cap-5/tf1-tests-compliance.png)
+
+**Academic: 7 pruebas**
+
+![Reporte de pruebas del microservicio Academic: 7 de 7 correctas](../../assets/report/cap-5/tf1-tests-academic.png)
+
+**Audit: 7 pruebas**
+
+![Reporte de pruebas del microservicio Audit: 7 de 7 correctas](../../assets/report/cap-5/tf1-tests-audit.png)
 
 **Escenarios BDD (archivos .feature) por microservicio:**
 
@@ -1263,7 +1349,7 @@ Tablero Trello: [PayID — Backlog Sprint 4](https://trello.com/invite/b/6b0468f
 
 ### 5.4.1. Cloud Architecture Diagram
 
-La arquitectura cloud de PayID usa **Microsoft Azure** y está definida como código en [`deploy/azure/main.bicep`](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/deploy/azure/main.bicep). Los microservicios se ejecutan como **Azure Container Apps**: contenedores administrados con escalado automático e ingress HTTPS, sin tener que operar un clúster de Kubernetes. Solo el API Gateway tiene ingress externo; los 9 microservicios tienen ingress interno dentro del Container Apps Environment.
+La arquitectura cloud de PayID usa **Microsoft Azure** y está definida como código en [`deploy/azure/main.bicep`](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/deploy/azure/main.bicep). Los microservicios se ejecutan como **Azure Container Apps** (Microsoft, s. f.): contenedores administrados con escalado automático e ingress HTTPS, sin tener que operar un clúster de Kubernetes. Solo el API Gateway tiene ingress externo; los 9 microservicios tienen ingress interno dentro del Container Apps Environment.
 
 ```mermaid
 flowchart LR

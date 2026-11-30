@@ -147,7 +147,7 @@ Diseñaremos PayID para ser desplegado en la nube con contenedores (Docker) y or
 
 ### API First
 
-Diseñaremos las interfaces REST de cada microservicio antes de implementar la lógica interna, usando OpenAPI Specification (Swagger) para documentar los contratos.
+Diseñaremos las interfaces REST de cada microservicio antes de implementar la lógica interna, usando OpenAPI Specification (OpenAPI Initiative, s. f.), mediante Swagger, para documentar los contratos.
 
 ![Imagen](../../assets/report/cap-4/img-60fd39969f.png)
 
@@ -214,13 +214,92 @@ La vista de procesos utiliza diagramas de secuencia para mostrar el orden de los
 
 ![Imagen](../../assets/report/cap-4/img-f20c9ce30c.png)
 
+### Vista de capas de los microservicios (TF1)
+
+En la migración a microservicios ([PayID-Backend-Microservices](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices)), los 9 servicios usan la misma arquitectura en capas basada en DDD. Cada capa es un proyecto .NET independiente (`PayId.<Servicio>.Domain`, `.Application`, `.Infrastructure` e `.Interfaces`) y las referencias siguen una sola dirección: Interfaces → Infrastructure → Application → Domain → `PayId.Shared`. Infrastructure implementa los contratos que declaran Domain y Application (interfaces de repositorio y puertos de salida). Así, el dominio no depende de EF Core, de Kafka ni de los servicios externos (RENIEC, SUNEDU o la pasarela de pago).
+
+![Arquitectura por capas de un microservicio de PayID](../../assets/report/cap-4/tf1-layers.png)
+
+| Microservicio | Domain | Application | Infrastructure | Interfaces |
+|---|---|---|---|---|
+| Identity | Model | Auth, Users, Validations, Ports (salida) | Persistence, Reniec, Security | Controllers, Resources, Messaging |
+| Users | Model, Repositories | Profiles, Family | Persistence | Controllers, Resources, Messaging |
+| Security | Model, Repositories | Devices, Incidents | Persistence | Controllers, Resources, Messaging |
+| Documents | Model, Repositories | Commands, Queries | Persistence | Controllers, Resources, Messaging |
+| Payments | Model | UseCases, Services, Ports (salida) | Adapters (Persistence, Gateways) | Rest, Messaging |
+| Notifications | Model, Repositories | Commands, Dtos, NotificationTemplates | Persistence | Controllers, Messaging |
+| Compliance | Model, Repositories | ConsentUseCases | Persistence | Controllers |
+| Academic | Model, Repositories | CredentialUseCases | Persistence, Sunedu | Controllers |
+| Audit | Model, Repositories | AuditUseCases | Persistence | Controllers, Messaging |
+
+Fuente: carpetas de `src/Services/<Servicio>/PayId.<Servicio>.<Capa>` en `main` (commit `0f7c115`). En 7 servicios las interfaces de repositorio están en `Domain/Repositories`. Identity y Payments las declaran como puertos de salida en `Application/Ports/Out`. `src/BuildingBlocks/PayId.Shared` agrupa los bloques comunes: clases base de dominio y aplicación, mensajería Kafka con Outbox, persistencia y `ServiceDefaults` (JWT, Swagger, health checks y OpenTelemetry).
+
 ### 4.1.5 Relational / Non Relational Database Diagram
 
-PayID utiliza una base de datos relacional MySQL, configurada mediante el proveedor Pomelo de Entity Framework Core. El modelo contiene nueve tablas: Users, Documents, Payments, Notifications, SupportTickets, PaymentCards, TransportCards, PaymentTransactions y TransportTransactions. Cada tabla posee una clave primaria Id de tipo char(36), correspondiente a Guid en C#. Los campos UserId, PaymentCardId y TransportCardId permiten identificar asociaciones entre registros. Los estados y tipos enumerados se almacenan como int; los importes y saldos utilizan decimal(65,30) en el snapshot revisado. No se encontró una base no relacional configurada en el backend.
+**Modelo del backend monolítico (Sprints 1 a 3, PayID-Backend).** PayID utiliza una base de datos relacional MySQL, configurada mediante el proveedor Pomelo de Entity Framework Core. El modelo contiene nueve tablas: Users, Documents, Payments, Notifications, SupportTickets, PaymentCards, TransportCards, PaymentTransactions y TransportTransactions. Cada tabla posee una clave primaria Id de tipo char(36), correspondiente a Guid en C#. Los campos UserId, PaymentCardId y TransportCardId permiten identificar asociaciones entre registros. Los estados y tipos enumerados se almacenan como int; los importes y saldos utilizan decimal(65,30) en el snapshot revisado. No se encontró una base no relacional configurada en el backend.
 
 El diagrama conserva los nombres, tipos y nulabilidad definidos en FinTrackBackDbContextModelSnapshot. Las referencias se muestran con líneas punteadas porque el modelo y las migraciones revisadas no declaran restricciones de clave foránea para esos campos. Conceptualmente, un usuario puede tener varios documentos, pagos, notificaciones, tickets y tarjetas; cada tarjeta puede registrar varios movimientos. Implementar las claves foráneas sería una mejora posterior y no se presenta como una característica existente.
 
 ![Imagen](../../assets/report/cap-4/img-9f9c4d5c9b.png)
+
+#### Bases de datos por microservicio (TF1)
+
+En PayID-Backend-Microservices se aplica el patrón *Database per Service* (Richardson, 2018): cada microservicio tiene su propia base de datos MySQL y solo su `DbContext` de EF Core puede leerla o modificarla. Ningún servicio consulta las tablas de otro. Los datos de otro servicio se obtienen por su API REST o por los eventos que publica en Kafka.
+
+| Microservicio | Base de datos | Tablas | Origen del diagrama (ModelSnapshot de EF Core) |
+|---|---|---|---|
+| Identity | `payid_identity` | `users`, `identity_validations`, `outbox_messages` | [IdentityDbContextModelSnapshot.cs](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/src/Services/Identity/PayId.Identity.Infrastructure/Persistence/Migrations/IdentityDbContextModelSnapshot.cs) |
+| Users | `payid_users` | `user_profiles`, `family_profiles`, `outbox_messages` | [UsersDbContextModelSnapshot.cs](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/src/Services/Users/PayId.Users.Infrastructure/Persistence/Migrations/UsersDbContextModelSnapshot.cs) |
+| Security | `payid_security` | `trusted_devices`, `security_incidents`, `outbox_messages` | [SecurityDbContextModelSnapshot.cs](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/src/Services/Security/PayId.Security.Infrastructure/Persistence/Migrations/SecurityDbContextModelSnapshot.cs) |
+| Documents | `payid_documents` | `documents`, `renewals`, `outbox_messages` | [DocumentsDbContextModelSnapshot.cs](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/src/Services/Documents/PayId.Documents.Infrastructure/Persistence/Migrations/DocumentsDbContextModelSnapshot.cs) |
+| Payments | `payid_payments` | `wallets`, `payments`, `debts`, `ledger_entries`, `transport_cards`, `outbox_messages` | [PaymentsDbContextModelSnapshot.cs](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/src/Services/Payments/PayId.Payments.Infrastructure/Adapters/Persistence/Migrations/PaymentsDbContextModelSnapshot.cs) |
+| Notifications | `payid_notifications` | `notifications`, `outbox_messages` | [NotificationsDbContextModelSnapshot.cs](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/src/Services/Notifications/PayId.Notifications.Infrastructure/Persistence/Migrations/NotificationsDbContextModelSnapshot.cs) |
+| Compliance | `payid_compliance` | `consents`, `consent_records`, `outbox_messages` | [ComplianceDbContextModelSnapshot.cs](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/src/Services/Compliance/PayId.Compliance.Infrastructure/Persistence/Migrations/ComplianceDbContextModelSnapshot.cs) |
+| Academic | `payid_academic` | `academic_credentials`, `outbox_messages` | [AcademicDbContextModelSnapshot.cs](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/src/Services/Academic/PayId.Academic.Infrastructure/Persistence/Migrations/AcademicDbContextModelSnapshot.cs) |
+| Audit | `payid_audit` | `audit_entries`, `outbox_messages` | [AuditDbContextModelSnapshot.cs](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Backend-Microservices/blob/main/src/Services/Audit/PayId.Audit.Infrastructure/Persistence/Migrations/AuditDbContextModelSnapshot.cs) |
+
+Criterios de los diagramas:
+
+- Se generaron a partir del `ModelSnapshot` de EF Core de cada servicio, por lo que muestran los nombres de tabla, los tipos de columna de MySQL y la nulabilidad de la última migración.
+- Las migraciones no declaran claves foráneas físicas. Las relaciones se dibujan con línea punteada porque son **lógicas**: la columna guarda el `Id` del registro relacionado y la aplicación valida la relación.
+- Las referencias a otro microservicio se guardan solo como identificador (`UserId` u `OwnerUserId`), sin clave foránea entre bases de datos. La consistencia entre servicios es eventual y se logra con eventos de Kafka.
+- Todas las bases incluyen `outbox_messages`, la tabla del patrón *Transactional Outbox*. El evento se guarda en la misma transacción que el cambio de negocio y luego un proceso en segundo plano lo publica en Kafka. Si Kafka no está disponible, el evento no se pierde.
+
+**Identity** (`payid_identity`). Relación lógica: `users` 1 — N `identity_validations` (por `UserId`).
+
+![Diagrama de base de datos del microservicio Identity](../../assets/report/cap-4/tf1-identity.png)
+
+**Users** (`payid_users`). Relación lógica: `user_profiles` 1 — N `family_profiles` (`UserId` = `OwnerUserId`).
+
+![Diagrama de base de datos del microservicio Users](../../assets/report/cap-4/tf1-users.png)
+
+**Security** (`payid_security`)
+
+![Diagrama de base de datos del microservicio Security](../../assets/report/cap-4/tf1-security.png)
+
+**Documents** (`payid_documents`). Relación lógica: `documents` 1 — N `renewals` (por `DocumentId`).
+
+![Diagrama de base de datos del microservicio Documents](../../assets/report/cap-4/tf1-documents.png)
+
+**Payments** (`payid_payments`). Relación lógica: `payments` 1 — 0..1 `debts` y `payments` 1 — N `ledger_entries` (por `PaymentId`).
+
+![Diagrama de base de datos del microservicio Payments](../../assets/report/cap-4/tf1-payments.png)
+
+**Notifications** (`payid_notifications`)
+
+![Diagrama de base de datos del microservicio Notifications](../../assets/report/cap-4/tf1-notifications.png)
+
+**Compliance** (`payid_compliance`). Relación lógica: `consents` 1 — N `consent_records` (historial por `UserId` y `Type`).
+
+![Diagrama de base de datos del microservicio Compliance](../../assets/report/cap-4/tf1-compliance.png)
+
+**Academic** (`payid_academic`)
+
+![Diagrama de base de datos del microservicio Academic](../../assets/report/cap-4/tf1-academic.png)
+
+**Audit** (`payid_audit`)
+
+![Diagrama de base de datos del microservicio Audit](../../assets/report/cap-4/tf1-audit.png)
 
 ### 4.1.6 Design Patterns
 
@@ -237,7 +316,7 @@ La implementación de PayID combina patrones de diseño y de arquitectura para d
 
 ![Imagen](../../assets/report/cap-4/img-ea6e4fc785.png)
 
-Repository, DTO y Unit of Work pertenecen a patrones de aplicaciones empresariales; CQRS es un patrón arquitectónico e inyección de dependencias es una técnica/patrón de composición. Se distinguen estas categorías para no presentar todos los elementos como patrones GoF. No se atribuyen Factory, Observer o Singleton al código de negocio sin una implementación que los sustente. El registro AddScoped no constituye Singleton.
+Repository, DTO y Unit of Work pertenecen a patrones de aplicaciones empresariales (Fowler, 2002); CQRS es un patrón arquitectónico e inyección de dependencias es una técnica/patrón de composición. Se distinguen estas categorías para no presentar todos los elementos como patrones GoF. No se atribuyen Factory, Observer o Singleton al código de negocio sin una implementación que los sustente. El registro AddScoped no constituye Singleton.
 
 ### 4.1.7. Tactics
 

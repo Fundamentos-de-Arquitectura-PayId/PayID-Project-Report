@@ -48,12 +48,12 @@ Estos puntos no corresponden al Sprint 3 o 4, pero la matriz del informe tambié
 - [~] **ADD Iteration 4 — parcial:** agregar la captura del Architectural Design Backlog 4.
 - [~] **ADD Iteration 5 — parcial:** agregar la captura del Architectural Design Backlog 5.
 - [~] **Sprint Backlog 1 — parcial:** completar estimaciones y responsables, y agregar la captura del tablero.
-- [~] **Sprint 1 — parcial:** agregar resultados de `dotnet test`, capturas de ejecución, captura de Swagger, evidencia de despliegue y captura del Kanban.
+- [~] **Sprint 1 — parcial:** ya están `dotnet test` (17/17, commit `72df77c`), la ejecución de la landing page y de la API de cuentas, y Swagger UI (5.3.1.3 a 5.3.1.5). Faltan la evidencia de despliegue y las capturas de Trello/Kanban, que debe aportar el equipo.
 - [~] **Sprint 2 — parcial:** agregar capturas de pruebas, Postman y pantallas de la app/web, Swagger, pipeline, AKS, APK, contribuciones del equipo y Kanban con las 18 tarjetas T2-01 a T2-18.
-- [~] **Refactorización de TP1/TB3 — parcial:** la separación ya existe (ver 5.1.4); faltan los diagramas de base de datos por microservicio en 4.1.5.
+- [x] **Refactorización de TP1/TB3 — listo:** separación en microservicios (5.1.4), diagramas de base de datos de los 9 microservicios (4.1.5) y vista de capas (4.1.4).
 - [~] **Comunicación oral de hitos — parcial:** registrar la participación en las exposiciones de acuerdo con la rúbrica.
 - [~] **Anexos de desempeño — parcial:** completar sección, responsabilidades, evidencias y evaluaciones de TB1, TP1 y TF1 con información confirmada por el equipo y el coordinador.
-- [~] **Referencias — parcial:** revisar que todas las citas del informe tengan su referencia completa y formato uniforme.
+- [x] **Referencias — listo:** 24 referencias en APA 7, en orden alfabético; todas las citas del texto (PCM, ATU, Ley 29733, DS 016-2024-JUS, GitFlow, SemVer, Conventional Commits, Gherkin, Reqnroll, Testcontainers, OpenAPI, Azure Container Apps, Fowler) tienen su entrada.
 
 ## Prioridad sugerida
 

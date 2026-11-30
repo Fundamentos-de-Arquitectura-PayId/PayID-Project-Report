@@ -150,7 +150,7 @@ Semanas y hitos según el cronograma del curso. Estado al 22/11/2026 (semana 13)
 | Práctica calificada (PC) | S05 | PC | Según cronograma (no forma parte del informe) |
 | Capítulo V: 5.1 Testing Suites & General Patterns | S07 | TP1 | Parcial |
 | Capítulo V: 5.2 Software Configuration Management | S07 | TP1 | Entregado |
-| Capítulo V: 5.3.1 Sprint 1 y Kanban Board | S07 | TP1 | Parcial (capturas y Kanban pendientes) |
+| Capítulo V: 5.3.1 Sprint 1 y Kanban Board | S07 | TP1 | Parcial (pruebas, ejecución y Swagger con evidencia real; faltan despliegue y Kanban) |
 | Examen EA1 | S08 | EA1 | Según cronograma (no forma parte del informe) |
 | Capítulo V: 5.3.2 Sprint 2 y Kanban Board | S10 | Avance 3 / TB3 | Parcial (capturas pendientes) |
 | Capítulo V: 5.3.3 Sprint 3 y Kanban Board | S12 | Avance 4 / TB4 | Parcial (backlog, pruebas y Kanban pendientes) |
