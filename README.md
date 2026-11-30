@@ -873,15 +873,13 @@ Tabla de US
 
 En el siguiente apartado se mostrará el Product Backlog generado en Jira, que ayudará al equipo durante el desarrollo de este proyecto.
 
-Raul Hiroshi Tasayco Osorio
+Raul Hiroshi Tasayco Osorio      
 
-![Imagen](assets/report/cap-3/img-eeac0ab414.png)
+![Imagen](resources/Cap-3/Architecture/arquitectura1.png)
 
-![Imagen](assets/report/cap-3/img-18a35f461b.png)
+![Imagen](resources/Cap-3/Architecture/arquitectura2.png)
 
-![Imagen](assets/report/cap-3/img-a726f84a9e.png)
 
-![Imagen](assets/report/cap-3/img-25f33435db.png)
 
 ---
 
