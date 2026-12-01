@@ -3527,7 +3527,7 @@ Se verificó el estado accesible de los componentes publicados de PayID el 23/11
 |---|---|---|---|
 | Backend PayID | Swagger UI cargó y mostró los grupos de endpoints REST (Auth, Documents, FamilyMembers y Notifications, entre otros). La captura acredita que la documentación de la API está accesible; no registra el envío de solicitudes a los endpoints. | [Swagger del backend](../../assets/report/cap-5/sprint-4-backend-swagger.jpg) | [Abrir Swagger](https://payid-backend-n573.onrender.com/swagger/index.html) |
 | Aplicación web | Se cargó la pantalla de inicio de sesión de PayID en producción. No se enviaron credenciales ni se ingresó a una cuenta. | [Inicio de sesión web](../../assets/report/cap-5/sprint-4-web-app.jpg) | [Abrir aplicación web](https://fundamentos-de-arquitectura-payid.github.io/PayID-Frontend-Web-Application/) |
-| Aplicación móvil | Se verificó en GitHub Releases la publicación `v1.0.0` y la disponibilidad del archivo `App-PayID.apk` (56.3 MB). Esta evidencia confirma que el APK está publicado para descarga; no corresponde a una captura de la aplicación ejecutándose en un teléfono o emulador. | [Publicación móvil v1.0.0](../../assets/report/cap-5/sprint-4-mobile-release.jpg) | [Abrir release](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Mobile-App/releases/tag/v1.0.0) |
+| Aplicación móvil | Se verificó en GitHub Releases la publicación `v1.0.0` y la disponibilidad del archivo `App-PayID.apk` (56.3 MB). Además, el equipo proporcionó capturas de la app ejecutándose en Android para Documentos, Billetera y Notificaciones. Los identificadores personales y el número de tarjeta fueron ocultados antes de incorporarlos al informe. | [Publicación móvil v1.0.0](../../assets/report/cap-5/sprint-4-mobile-release.jpg) | [Abrir release](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Mobile-App/releases/tag/v1.0.0) |
 
 **Capturas de ejecución y publicación:**
 
@@ -3543,7 +3543,17 @@ Se verificó el estado accesible de los componentes publicados de PayID el 23/11
 
 ![Captura de la publicación v1.0.0 de PayID Mobile en GitHub Releases](assets/report/cap-5/sprint-4-mobile-release.jpg)
 
-*Alcance de la evidencia: estado público de los despliegues consultado el 23/11/2026. La ejecución de flujos autenticados y la captura de la app móvil en un dispositivo quedan pendientes. Los cambios propios del Sprint 4 (backend de microservicios) se documentan en 5.3.4.2, y su ejecución integrada (docker compose con prueba de humo) en 5.3.4.6.*
+**Aplicación móvil — pantallas funcionales en Android**
+
+La evidencia proporcionada por el equipo muestra el detalle de un DNI, la Billetera Digital y el centro de Notificaciones en la aplicación. Los identificadores personales y de tarjeta se ocultaron para proteger datos personales.
+
+![Detalle de documento DNI en PayID Mobile, con datos personales protegidos](assets/report/cap-5/tf1-mobile-documents-redacted.png)
+
+![Billetera Digital de PayID Mobile, con número de tarjeta protegido](assets/report/cap-5/tf1-mobile-wallet-redacted.png)
+
+![Centro de notificaciones de PayID Mobile](assets/report/cap-5/tf1-mobile-notifications.png)
+
+*Alcance de la evidencia: estado público de los despliegues consultado el 23/11/2026 y capturas móviles proporcionadas por el equipo. Los cambios propios del Sprint 4 (backend de microservicios) se documentan en 5.3.4.2, y su ejecución integrada (docker compose con prueba de humo) en 5.3.4.6.*
 
 <a id="sprint4-api-docs"></a>
 #### 5.3.4.5. Microservices Documentation Evidence for Sprint Review
@@ -4007,6 +4017,12 @@ api-gateway            Running   api-gateway.kindbeach-fcf1d02a.centralus.azurec
 ![Grupo de recursos rg-payid con las Container Apps desplegadas](assets/report/cap-5/tf1-azure-containerapps.png)
 
 *Figura: grupo de recursos `rg-payid` después del despliegue, con 19 recursos y 2 implementaciones en estado "Realizado correctamente". Las Container Apps (tipo "Aplicación contenedora") incluyen `api-gateway`, `kafka`, `mysql` y los microservicios; la lista continúa con `payments-service`, `security-service` y `users-service`. El estado* Running *de las 12 apps se ve en la salida de la prueba de humo.*
+
+**Swagger del microservicio Identity en Azure.** La siguiente evidencia proporcionada por el equipo muestra la documentación OpenAPI del servicio de identidad en el entorno Production/Azure, con los endpoints de autenticación, usuarios y validación de identidad. Las credenciales de prueba fueron reemplazadas por `[REDACTED]`.
+
+![Swagger de PayID Identity API v1 desplegado en Azure](assets/report/cap-5/tf1-azure-identity-swagger-redacted.png)
+
+*Esta captura acredita la disponibilidad de la interfaz Swagger para el servicio Identity indicado; no acredita por sí sola que los otros microservicios expongan Swagger público ni la ejecución de operaciones autenticadas.*
 
 Las versiones anteriores publicadas en Render (backend modular), GitHub Pages (web) y GitHub Releases (APK) se mantienen como referencia. No sustituyen el despliegue en Azure que exige el TF1.
 
