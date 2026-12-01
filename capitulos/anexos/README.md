@@ -73,7 +73,7 @@ Autoevaluación E (Esperado), M (Necesita mejorar) o I (Insuficiente), sustentad
 | 10. Requirements | User Stories | 3.1 | E: ID, título, descripción y criterios en Gherkin. | Agregar To-Be Scenario Mapping. |
 | 11. Requirements | Impact Map | 3.2 | I: la sección solo tiene el marcador [Insertar imagen: Impact Mapping]. | Insertar el Impact Map. |
 | 12. Innovation | Pensamiento innovador | 1.1 y 1.2 | E: propuesta de valor integrada de identidad, documentos y pagos. | — |
-| 13. Communication | Comunicación oral y escrita | Student Outcome | M: faltan videos y conclusiones de cada integrante. | Video About-The-Team; conclusiones del SO3. |
+| 13. Communication | Comunicación oral y escrita | Student Outcome | M: faltan videos y conclusiones de cada integrante. | Video About-The-Team; conclusiones del Student Outcome. |
 
 ### Rúbrica TB2 (Sprint 2 Review)
 

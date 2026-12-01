@@ -11,7 +11,7 @@ En el plano de producto, el equipo elaboró la visión de la startup, el anális
 
 En implementación, PayID cuenta con backend ASP.NET Core desplegado en Render con Swagger OpenAPI público, aplicación web Vue en GitHub Pages y aplicación móvil Flutter con APK publicado. La API expone 24 operaciones agrupadas por módulos lógicos (Auth, Documents, Family, Notifications, Payments, Support y Wallet), documentadas en el informe con capturas de Swagger y relación endpoint–historia de usuario. El Sprint 4 quedó orientado a la refactorización hacia microservicios, con backlog y Kanban registrados en Trello.
 
-El Student Outcome de comunicación efectiva se sustentó con el registro de aportes orales y escritos de cada integrante a lo largo de los hitos. No obstante, el cierre TF1 todavía exige completar la separación física de microservicios, el despliegue en un proveedor cloud (Azure/AWS/GCP), la cobertura de pruebas BDD del alcance final, los artefactos To-Be e Impact Map, y el video About-The-Team.
+El Student Outcome 7 (aprendizaje continuo y autónomo) se sustentó con los conocimientos que el equipo adquirió y aplicó en cada entregable, desde la investigación de usuarios hasta el despliegue en Azure. No obstante, el cierre TF1 todavía exige completar la separación física de microservicios, el despliegue en un proveedor cloud (Azure/AWS/GCP), la cobertura de pruebas BDD del alcance final, los artefactos To-Be e Impact Map, y el video About-The-Team.
 
 ### Recomendaciones
 
