@@ -2962,7 +2962,11 @@ Durante el Sprint 2 se implementaron y ejecutaron exitosamente las siguientes fu
 | Cambio de PIN | Backend | PUT /api/v1/users/{id}/pin verifica el PIN actual (hash BCrypt), genera el hash del nuevo PIN y lo persiste. Devuelve 204 No Content al exito o 400 Bad Request si el PIN actual es incorrecto. |
 | API Gateway | Backend (Ocelot) | El gateway enruta correctamente las peticiones: /identity/** a MS Identidad (puerto 5001), /wallet/** a MS Pagos (5002) y /documents/** a MS Documentos (5003). Verificado con Postman contra el puerto 8080. |
 
-[Pendiente] Insertar capturas de Postman con los resultados de los endpoints, pantallas Flutter de Billetera y Documentos, y la vista web del historial de transacciones.
+**Evidencia de API disponible.** El 30/11/2026 se ejecutó desde Postman una solicitud de solo lectura al health check del API Gateway local (`GET http://localhost:8080/health`). La respuesta fue `200 OK` con el cuerpo `Healthy`.
+
+![Postman: health check exitoso del API Gateway local](assets/report/cap-5/tf1-postman-gateway-health.png)
+
+[Pendiente] Incorporar capturas históricas del Sprint 2 para las operaciones de Pagos, Documentos y el historial; además de las pantallas Flutter de Billetera y Documentos, y la vista web del historial de transacciones.
 
 <a id="sprint2-api-docs"></a>
 #### 5.3.2.5. Microservices Documentation Evidence for Sprint Review
