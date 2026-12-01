@@ -3525,9 +3525,9 @@ Se verificó el estado accesible de los componentes publicados de PayID el 23/11
 
 | Componente | Evidencia observada | Captura | Acceso publicado |
 |---|---|---|---|
-| Backend PayID | Swagger UI cargó y mostró los grupos de endpoints REST (Auth, Documents, FamilyMembers y Notifications, entre otros). La captura acredita que la documentación de la API está accesible; no registra el envío de solicitudes a los endpoints. | [Swagger del backend](../../assets/report/cap-5/sprint-4-backend-swagger.jpg) | [Abrir Swagger](https://payid-backend-n573.onrender.com/swagger/index.html) |
-| Aplicación web | Se cargó la pantalla de inicio de sesión de PayID en producción. No se enviaron credenciales ni se ingresó a una cuenta. | [Inicio de sesión web](../../assets/report/cap-5/sprint-4-web-app.jpg) | [Abrir aplicación web](https://fundamentos-de-arquitectura-payid.github.io/PayID-Frontend-Web-Application/) |
-| Aplicación móvil | Se verificó en GitHub Releases la publicación `v1.0.0` y la disponibilidad del archivo `App-PayID.apk` (56.3 MB). Además, el equipo proporcionó capturas de la app ejecutándose en Android para Documentos, Billetera y Notificaciones. Los identificadores personales y el número de tarjeta fueron ocultados antes de incorporarlos al informe. | [Publicación móvil v1.0.0](../../assets/report/cap-5/sprint-4-mobile-release.jpg) | [Abrir release](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Mobile-App/releases/tag/v1.0.0) |
+| Backend PayID | Swagger UI cargó y mostró los grupos de endpoints REST (Auth, Documents, FamilyMembers y Notifications, entre otros). La captura acredita que la documentación de la API está accesible; no registra el envío de solicitudes a los endpoints. | [Swagger del backend](assets/report/cap-5/sprint-4-backend-swagger.jpg) | [Abrir Swagger](https://payid-backend-n573.onrender.com/swagger/index.html) |
+| Aplicación web | Se cargó la pantalla de inicio de sesión de PayID en producción. No se enviaron credenciales ni se ingresó a una cuenta. | [Inicio de sesión web](assets/report/cap-5/sprint-4-web-app.jpg) | [Abrir aplicación web](https://fundamentos-de-arquitectura-payid.github.io/PayID-Frontend-Web-Application/) |
+| Aplicación móvil | Se verificó en GitHub Releases la publicación `v1.0.0` y la disponibilidad del archivo `App-PayID.apk` (56.3 MB). Además, el equipo proporcionó capturas de la app ejecutándose en Android para Documentos, Billetera y Notificaciones. Los identificadores personales y el número de tarjeta fueron ocultados antes de incorporarlos al informe. | [Publicación móvil v1.0.0](assets/report/cap-5/sprint-4-mobile-release.jpg) | [Abrir release](https://github.com/Fundamentos-de-Arquitectura-PayId/PayID-Mobile-App/releases/tag/v1.0.0) |
 
 **Capturas de ejecución y publicación:**
 
@@ -4010,7 +4010,7 @@ identity-service       Running   identity-service.internal.kindbeach-fcf1d02a.ce
 api-gateway            Running   api-gateway.kindbeach-fcf1d02a.centralus.azurecontainerapps.io
 ```
 
-*Swagger:* cada microservicio publica Swagger UI, pero en Azure los 9 servicios tienen ingress interno y el gateway no enruta `/swagger`, así que no es accesible desde la URL pública. La documentación OpenAPI de cada servicio está en 5.3.4.5.
+*Swagger:* cada microservicio publica Swagger UI. El API Gateway público no enruta `/swagger`, así que la documentación no se consulta desde la URL del gateway. Más abajo se incluye la captura del Swagger de Identity en el entorno de Azure, proporcionada por el equipo; la documentación OpenAPI de todos los servicios está en 5.3.4.5.
 
 **Captura del portal de Azure: grupo de recursos `rg-payid` con las Container Apps desplegadas.**
 
