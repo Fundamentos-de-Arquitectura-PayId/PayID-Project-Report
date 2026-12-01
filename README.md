@@ -33,11 +33,17 @@
     <tr><th>Versión</th><th>Fecha</th><th>Autor</th><th>Descripción de modificación</th></tr>
   </thead>
   <tbody>
+    <tr><td align="center">0.1</td><td align="center">05/09/2026</td><td align="center">Mallqui Vilca, Dhilsen Armil</td><td>Creación del repositorio del informe; Capítulo I (introducción), Capítulo II (entrevistas, needfinding y análisis de requerimientos) y especificación de requerimientos del Capítulo III para el Avance 1.</td></tr>
+    <tr><td align="center">0.2</td><td align="center">12/09/2026</td><td align="center">Tasayco Osorio, Raul Hiroshi</td><td>Migración del contenido del informe al README del repositorio.</td></tr>
     <tr><td align="center">1.0</td><td align="center">13/09/2026</td><td align="center">Equipo PayID</td><td>Informe inicial, registros de entrevistas y diagramas C4 de contexto, contenedores y componentes.</td></tr>
     <tr><td align="center">2.0</td><td align="center">Pendiente</td><td align="center">Mallqui Vilca, Dhilsen Armil</td><td>ADD Iteration 1: backlog arquitectónico, objetivo, conceptos de diseño e instanciación de elementos.</td></tr>
     <tr><td align="center">3.0</td><td align="center">22/11/2026</td><td align="center">Taquiri Calderón, Jhunior Giussepe</td><td>Actualización de Student Outcome, evidencias de sprints, despliegue, anexos y referencias del informe.</td></tr>
-    <tr><td align="center">3.1</td><td align="center">22/11/2026</td><td align="center">Consolidación editorial</td><td>Reorganización de la estructura y conservación de los avances reportados por el equipo.</td></tr>
-    <tr><td align="center">3.2</td><td align="center">22/11/2026</td><td align="center">Consolidación editorial</td><td>Portada centrada, registro de versiones simplificado, sección GitFlow e índice completo en el README raíz; Student Outcome y capítulos quedaron en archivos separados.</td></tr>
+    <tr><td align="center">3.1</td><td align="center">22/11/2026</td><td align="center">Mallqui Vilca, Dhilsen Armil</td><td>Reorganización de la estructura y conservación de los avances reportados por el equipo.</td></tr>
+    <tr><td align="center">3.2</td><td align="center">22/11/2026</td><td align="center">Mallqui Vilca, Dhilsen Armil</td><td>Portada centrada, registro de versiones simplificado, sección GitFlow e índice completo en el README raíz; Student Outcome y capítulos quedaron en archivos separados.</td></tr>
+    <tr><td align="center">3.3</td><td align="center">23/11/2026</td><td align="center">Mallqui Vilca, Dhilsen Armil</td><td>Evidencias del Capítulo V: Kanban del Sprint 3 y ejecución del Sprint 4 (Swagger del backend, release móvil y aplicación web).</td></tr>
+    <tr><td align="center">3.4</td><td align="center">24/11/2026</td><td align="center">Mallqui Vilca, Dhilsen Armil</td><td>Contenido completo del informe en el README raíz y corrección de rutas de imágenes.</td></tr>
+    <tr><td align="center">3.5</td><td align="center">29/11/2026</td><td align="center">Tasayco Osorio, Raul Hiroshi</td><td>Nuevos diagramas de arquitectura en el Capítulo III.</td></tr>
+    <tr><td align="center">3.6</td><td align="center">30/11/2026</td><td align="center">Mallqui Vilca, Dhilsen Armil</td><td>Avance TF1: To-Be Scenario Mapping e Impact Map (Capítulo III), capturas de Swagger, backlogs de los Sprints 3 y 4 y conclusiones.</td></tr>
     <tr><td align="center">4.0</td><td align="center">30/11/2026</td><td align="center">Taquiri Calderón, Jhunior Giussepe</td><td>Entrega TF1: diagramas de base de datos por microservicio, vista de capas, reportes de pruebas, evidencia del Sprint 1, despliegue en Microsoft Azure (5.4.2), Student Outcome 7 según el Anexo A del curso e índice completo según la estructura del Trabajo Final.</td></tr>
   </tbody>
 </table>
